@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>慢慢問｜創傷性腦傷衛教（像素風）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-parchment: #FAF3E0;
+      --bg-card: #FFFDF7;
+      --bg-soft-blue: #EBF1FF;
+      --bg-soft-gold: #FFF5D6;
+      --bg-soft-mint: #E6F5EC;
+      --bg-soft-red: #FFF0F0;
+      --ink: #1E2436;
+      --ink-muted: #525B73;
+      --primary: #3B5DC9;
+      --primary-dark: #29449E;
+      --gold: #F4B41B;
+      --gold-dark: #B87B00;
+      --mint: #3D8B68;
+      --danger: #D94141;
+      --danger-dark: #9E2323;
+      --shadow: 4px 4px 0 #1E2436;
+      --shadow-sm: 2px 2px 0 #1E2436;
+      --font-pixel: 'DotGothic16', 'Noto Sans TC', monospace;
+      --font-en-pixel: 'Press Start 2P', monospace;
+      --font-body: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-parchment);
+      background-image:
+        linear-gradient(to right, rgba(30, 36, 54, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 36, 54, 0.045) 1px, transparent 1px);
+      background-size: 24px 24px;
+      color: var(--ink);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Pixel Button Base */
+    .px-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      line-height: 1.2;
+      color: var(--ink);
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      transition: transform 0.06s steps(2), box-shadow 0.06s steps(2), background-color 0.1s;
+      user-select: none;
+      text-decoration: none;
+    }
+    .px-btn:hover:not(:disabled) {
+      background: var(--bg-soft-gold);
+    }
+    .px-btn:active:not(:disabled) {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .px-btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: translate(1px, 1px);
+    }
+    .px-btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .px-btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark);
+    }
+    .px-btn-danger {
+      background: var(--bg-soft-red);
+      color: var(--danger-dark);
+      border-color: var(--danger-dark);
+      box-shadow: 2px 2px 0 var(--danger-dark);
+    }
+    .px-btn-danger:hover:not(:disabled) {
+      background: #FFE0E0;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 253, 247, 0.96);
+      border-bottom: 3px solid var(--ink);
+      backdrop-filter: blur(4px);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+    }
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      object-fit: cover;
+      image-rendering: pixelated;
+      background: var(--bg-parchment);
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .brand-title {
+      font-family: var(--font-pixel);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      font-weight: 700;
+    }
+    .brand-badge {
+      font-family: var(--font-en-pixel);
+      font-size: 8px;
+      padding: 3px 6px;
+      background: var(--gold);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      letter-spacing: 0.03em;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sfx-btn {
+      font-family: var(--font-en-pixel);
+      font-size: 9px;
+      padding: 7px 9px;
+    }
+    .sfx-btn.is-on {
+      background: var(--bg-soft-mint);
+      color: var(--ink);
+    }
+
+    /* Main Container */
+    .main-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 22px 16px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Welcome Hero Banner */
+    .welcome-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      overflow: hidden;
+    }
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--primary) 0px,
+        var(--primary) 12px,
+        var(--gold) 12px,
+        var(--gold) 24px,
+        var(--mint) 24px,
+        var(--mint) 36px
+      );
+      border-bottom: 2px solid var(--ink);
+    }
+    .welcome-copy {
+      flex: 1;
+      min-width: 0;
+      padding-top: 4px;
+    }
+    .welcome-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      background: var(--bg-soft-mint);
+      border: 2px solid var(--ink);
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+    .welcome-title {
+      margin: 0 0 10px;
+      font-family: var(--font-pixel);
+      font-size: clamp(24px, 4.2vw, 32px);
+      line-height: 1.3;
+      letter-spacing: 0.02em;
+    }
+    .welcome-title .accent {
+      color: var(--primary);
+      background: linear-gradient(transparent 62%, var(--gold) 62%, var(--gold) 92%, transparent 92%);
+      padding: 0 2px;
+    }
+    .welcome-sub {
+      margin: 0 0 14px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+    .welcome-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stat-chip {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      padding: 3px 9px;
+      background: var(--bg-parchment);
+      border: 2px solid var(--ink);
+    }
+    .mascot-frame {
+      flex-shrink: 0;
+      width: 138px;
+      height: 138px;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--gold);
+      background: #FAF3E0;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .mascot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      animation: pixelFloat 2.4s steps(4) infinite;
+    }
+    @keyframes pixelFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* Conversation Area */
+    .conversation-section {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .conversation-section.is-active {
+      display: flex;
+    }
+    .conv-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 8px;
+      border-bottom: 2px dashed rgba(30, 36, 54, 0.35);
+    }
+    .conv-header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .conv-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 18px;
+    }
+    .stage-pill {
+      font-family: var(--font-pixel);
+      font-size: 12px;
+      padding: 2px 8px;
+      background: var(--bg-soft-gold);
+      border: 2px solid var(--ink);
+    }
+    .messages-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Message Bubbles */
+    .msg-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .msg-row.is-user {
+      justify-content: flex-end;
+    }
+    .msg-avatar {
+      width: 38px;
+      height: 38px;
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      object-fit: cover;
+      image-rendering: pixelated;
+      background: var(--bg-parchment);
+      flex-shrink: 0;
+    }
+    .msg-bubble {
+      max-width: 100%;
+      border: 2px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      padding: 14px 16px;
+    }
+    .msg-row.is-user .msg-bubble {
+      background: var(--bg-soft-blue);
+      max-width: 82%;
+      font-weight: 500;
+    }
+    .msg-row.is-bot .msg-bubble {
+      background: var(--bg-card);
+      flex: 1;
+      min-width: 0;
+      box-shadow: var(--shadow);
+    }
+    .bot-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .bot-name {
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bot-stage-tag {
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      padding: 1px 7px;
+      background: var(--bg-soft-mint);
+      border: 1.5px solid var(--ink);
+      color: var(--ink);
+    }
+
+    /* Emergency Alert Box inside Bot Reply */
+    .alert-box {
+      background: var(--bg-soft-red);
+      border: 2px solid var(--danger-dark);
+      box-shadow: 3px 3px 0 var(--danger-dark);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .alert-box-title {
+      font-family: var(--font-pixel);
+      font-size: 15px;
+      color: var(--danger-dark);
+      margin: 0 0 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .alert-box p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .bot-body p {
+      margin: 0 0 10px;
+      font-size: 15px;
+    }
+    .bot-body p:last-child {
+      margin-bottom: 0;
+    }
+    .bot-body ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+    .bot-body li {
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+    .gap-note {
+      margin-top: 10px;
+      padding: 9px 12px;
+      background: var(--bg-soft-gold);
+      border: 2px solid var(--ink);
+      font-size: 13.5px;
+    }
+
+    /* Source Evidence Drawer */
+    .evidence-wrap {
+      margin-top: 12px;
+      border-top: 2px dashed rgba(30, 36, 54, 0.25);
+      padding-top: 10px;
+    }
+    .evidence-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-parchment);
+      border: 2px solid var(--ink);
+      padding: 5px 10px;
+      font-family: var(--font-pixel);
+      font-size: 12.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .evidence-toggle:hover {
+      background: var(--bg-soft-gold);
+    }
+    .evidence-panel {
+      display: none;
+      margin-top: 10px;
+      padding: 12px;
+      background: var(--bg-parchment);
+      border: 2px solid var(--ink);
+      font-size: 13.5px;
+    }
+    .evidence-panel.is-open {
+      display: block;
+    }
+    .ev-sec-item {
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(30, 36, 54, 0.25);
+    }
+    .ev-sec-item:last-of-type {
+      margin-bottom: 10px;
+    }
+    .ev-sec-head {
+      font-family: var(--font-pixel);
+      font-size: 13px;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .ev-sec-quote {
+      color: var(--ink-muted);
+      font-size: 13px;
+      margin: 0;
+    }
+    .ev-src-list {
+      list-style: none;
+      padding: 0;
+      margin: 6px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ev-src-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--ink);
+      padding: 6px 9px;
+      font-size: 12.5px;
+    }
+    .ev-src-link {
+      color: var(--primary);
+      text-decoration: underline;
+      word-break: break-all;
+      margin-left: 6px;
+    }
+
+    /* Inline Follow-up Chips */
+    .followup-row {
+      margin-top: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .followup-chip {
+      font-family: var(--font-pixel);
+      font-size: 12.5px;
+      padding: 5px 10px;
+      background: var(--bg-soft-blue);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.05s;
+    }
+    .followup-chip:hover {
+      background: var(--bg-soft-gold);
+      transform: translateY(-1px);
+    }
+
+    /* Ask Form Card */
+    .ask-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .ask-box {
+      background: var(--bg-card);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ask-box:focus-within {
+      border-color: var(--primary);
+      box-shadow: 4px 4px 0 var(--primary);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .ask-textarea {
+      width: 100%;
+      min-height: 76px;
+      resize: vertical;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: var(--font-body);
+      font-size: 15.5px;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .ask-textarea::placeholder {
+      color: #848DA3;
+    }
+    .ask-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 2px dashed rgba(30, 36, 54, 0.2);
+      flex-wrap: wrap;
+    }
+    .ask-source-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-pixel);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Stage Guidance */
+    .guide-card {
+      background: var(--bg-card);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .guide-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .guide-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 18px;
+    }
+    .guide-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stage-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 8px;
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      background: var(--bg-parchment);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.05s;
+    }
+    .stage-tab:hover {
+      background: var(--bg-soft-gold);
+    }
+    .stage-tab.is-active {
+      background: var(--gold);
+      color: var(--ink);
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+    .suggestions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .suggestion-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      background: var(--bg-card);
+      border: 2px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      font-family: var(--font-body);
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.08s, transform 0.05s;
+    }
+    .suggestion-btn:hover {
+      background: var(--bg-soft-blue);
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+    .suggestion-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .suggestion-arrow {
+      font-family: var(--font-en-pixel);
+      font-size: 10px;
+      color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      padding: 6px 8px 18px;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(30, 36, 54, 0.62);
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      background: var(--bg-card);
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      background: var(--bg-parchment);
+      border-bottom: 3px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .modal-header.is-danger {
+      background: var(--bg-soft-red);
+      border-bottom-color: var(--danger-dark);
+    }
+    .modal-title {
+      margin: 0;
+      font-family: var(--font-pixel);
+      font-size: 18px;
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      font-family: var(--font-en-pixel);
+      font-size: 12px;
+      padding: 0;
+    }
+    .modal-tabs {
+      display: flex;
+      gap: 6px;
+      padding: 10px 18px;
+      background: var(--bg-card);
+      border-bottom: 2px solid var(--ink);
+      flex-wrap: wrap;
+    }
+    .modal-tab {
+      font-family: var(--font-pixel);
+      font-size: 13.5px;
+      padding: 6px 12px;
+      background: var(--bg-parchment);
+      border: 2px solid var(--ink);
+      cursor: pointer;
+    }
+    .modal-tab.is-active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .modal-search {
+      width: 100%;
+      padding: 9px 12px;
+      border: 2px solid var(--ink);
+      font-family: var(--font-body);
+      font-size: 14px;
+      margin-bottom: 12px;
+      background: var(--bg-parchment);
+      outline: none;
+    }
+    .modal-search:focus {
+      background: #FFFFFF;
+      border-color: var(--primary);
+    }
+    .chapter-card, .source-card {
+      border: 2px solid var(--ink);
+      background: var(--bg-parchment);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .chapter-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .chapter-card-title {
+      font-family: var(--font-pixel);
+      font-size: 15px;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+    .chapter-card-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .chapter-card-body {
+      font-size: 13.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+    .danger-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .danger-item {
+      padding: 9px 11px;
+      background: var(--bg-soft-red);
+      border: 2px solid var(--danger-dark);
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .welcome-card {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 18px 16px;
+      }
+      .welcome-stats {
+        justify-content: center;
+      }
+      .mascot-frame {
+        width: 112px;
+        height: 112px;
+      }
+      .stage-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .msg-row.is-user .msg-bubble {
+        max-width: 92%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button type="button" id="home-btn" class="brand" aria-label="慢慢問首頁">
+        <img src="data:image/jpeg;base64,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" alt="慢慢問像素機器人" class="brand-avatar" />
+        <span class="brand-text">
+          <span class="brand-title">慢慢問</span>
+          <span class="brand-badge">PIXEL v1.0</span>
+        </span>
+      </button>
+      <div class="topbar-actions">
+        <button type="button" id="sfx-toggle" class="px-btn sfx-btn is-on" aria-pressed="true" title="切換 8-bit 音效">SFX:ON</button>
+        <button type="button" id="emergency-btn" class="px-btn px-btn-danger">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M7 1h2v2H7V1zm0 4h2v5H7V5zm0 7h2v2H7v-2zM2 13h12v2H2v-2zM3 11h2v2H3v-2zm8 0h2v2h-2v-2z"/></svg>
+          119 急性警訊
+        </button>
+        <button type="button" id="about-btn" class="px-btn">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm2 2h4v1H6V6zm0 2h4v1H6V8zm0 2h3v1H6v-1z"/></svg>
+          手冊來源
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Welcome Banner -->
+    <section id="welcome" class="welcome-card" aria-label="歡迎說明">
+      <div class="welcome-copy">
+        <div class="welcome-kicker">★ 創傷性腦傷（TBI）衛教互動夥伴</div>
+        <h1 class="welcome-title">創傷性腦傷，<span class="accent">我們慢慢問</span></h1>
+        <p class="welcome-sub">有疑問時，可以用自己的話問，也可以從下面的情境引導開始。每則回答皆依據《創傷性腦傷衛教手冊 v1.0》並附小節與來源出處。</p>
+        <div class="welcome-stats">
+          <span class="stat-chip">6 章衛教正文</span>
+          <span class="stat-chip">40 節知識庫</span>
+          <span class="stat-chip">37 筆來源索引</span>
+        </div>
+      </div>
+      <div class="mascot-frame" aria-hidden="true">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgICAgMCAgIDAwMDBAYEBAQEBAgGBgUGCQgKCgkICQkKDA8MCgsOCwkJDRENDg8QEBEQCgwSExIQEw8QEBD/2wBDAQMDAwQDBAgEBAgQCwkLEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBD/wAARCAFAAUADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9LyaTNBoxXhHeGfajNBpKAFzRk0lFAC5ozxikooGLmjPWjFBxQIM0UYzRigAz7UufUU2lI96AsFFJS0DsFAxQaSgVhaKSigYuaKMUlAC0lFFAC0ZpKKAFzRSUtABn2ooPAxQKBbhmigjFJQCFoz7UoBNGR0oEJnsBRmgCgj0oGgpKWkoGFFFL2oAU59aTJ70GigQUUUlAwpaSloAKXjFJ7UlAh2eKSiigBcgUmc9KKOlAC0mfejNFAIMZpelNpeTQAZFAo5ooAKOKSigB3NIRS5pD60AgooFFAxKXFJSk0CuFAOKKBQG4c0opDQDQDFPSj8KKQ8HigQvApDzS/wAqCccUAgFHFAOBSZoACKSlyaKCg+tL0pB2pTQJiUlKR7UlAxaCKKPagQlKKOlFABz3ooNJQAtFFFAB06UE0lGM0AFLRRQAlLSUvSgQdqMd6OtKBxQAlFKelJj2oGGDQaXGOaTPPNAhPeil60EYoGJSk0UmKAsFLRiigQZzSUUvSgBc4pOtJS0DCj2opKAFooAoNAbgetGDQOKM9qAAdaU0lBPFAMDSUpooBAODS54o680lAhKXpRR0oGxKKKWgQc0lLR1oGg7UdqBgUdaAEpcGlApcUCuNoo207FADQKdwKMUAetAbhShaOnNLQAmKTbTgKKAG7cU05qteXt5Be2ltBprzxTsRNMrYEAHQn1zVsDmojNSbiun/AA/z+RTi4pN9Ro+lGacRikIFWIbmilxQRQAUlL+NJQAtGcUUhoFuFFLSGgBc0nWiloASl4pKUCgYUY4oNHagBTSUtAxQCEzQcdqKPqKACgUUZoAKM0lFAC0DFGfSkoAU04Ug96XNAgx6UUDrThwc+nNAjMl122i8QweGmt5jcT27XKuANgUZ4PfPFaRBH1rzi9+HzS+MYokutX+xTW8ksl2JOY5CWIQPjge3vXoyKEjVMkhVC5PU4FXOMVblZx4SrWquftY2s9P6/UXFOVHbOxGbHoCa86+MXxd034Z6fpmlQfvPE3iy4k0fwzBJA0lvLqbJmFLhlI8qIsyguTwCa8lHwL+OHx/l3ftMal/whY0EY0b/AIQDWmi+1+d/r/tO4vnb5cezp95+ta08PzR55u0fx+S6nU520W56p8V/2jPg58EdU0/Rvih4wGh3mqW73VpE9nPKZIlbazZjQgYY45riD+3v+ycv3vixEPT/AIld5/8AGq7D4Vfs0+APhZp9/Ym81Txcb6dJ/tHip4dQlt9qbdkTOnyIcZI9eateMLDwjZ38fhbwv4A8K3OvyxC7jjutIgFv5AJDkuFGG44FTiK+CwdPnq8z9LK/orF0aVbES5YW/wAvN+Rww/b3/ZOb7nxYiP8A3C7z/wCNV2/wp/aM+Dvxu1PUNH+F/i8a5eaXAlzdxJZzxeXG7bVbMiAHLAjiovAA8D69LJoWveAfDFvrkKPcSR2+jQCDycgKQ5U5bnkUz4q/s0+AfipYafZC91TwgbGd5/P8KvFp8txuTbslZE+dR1A9eanC4jAY+kqtBuz63Tt6qw8RQr4Wo6dVao9TaNk5dGX6gim18pav8LPjB+zO8K/s66o3jIeI8/2t/wAJ7rDTfZfIx5P2baUxu82TfnP3U6V7L8FPjJpPxW0e9tSxj8ReGZotL8RwLbtFBFqQjzMtuWJMkQYNhgegFa1cK4R9pB3j3/zXQyjUu+V7npHXgDNZEWsSyeJptA+zqEitVuPMydxJxxj05qzq2lx6xZmzluZ4VLK++F9rcds+lcuujQTavJ4Te5uVht4Rdi5V8XDMcDaX7rz0rwcfiMRSnCNKOja1vu9fd2073PRwtKlOMnN627bba+fodpj1FJiq+mafHpdjHYxTTSpFnDytuc5JPJ/GrNenBycU5Kz7bnHKyk+V3Q3BpQPWjIPcce9IcmqFuB9qBRwepoJ5oGBpKKWgQYoozRigYClzxSdKM+1ABQelJS9jQDFyBSUE0lAWHduBTaWgigVhKU0lLQNiUtGKB6UCEpQtKBS0BcKMZOKUCl6An0oEIAB1pSfSvlf4k/F34qfEvxx4r8B/BDx3beAbz4a3hs9Yl1O0hvF1hpgDEbddrGPZskznrvHpVf4F/Hr4h6J8T9P+CXxi8TDxnrfimSefTdVsraG1gsIreFzJFIgVWcsyEgjpkV2fUqnI53V0r26239Ntdzm+uUfbKjf3mfV4FHY0DpzWR4m8YeE/BdjHqfi/xPpWiWcsogS41G7S3jaQgkIGcgFiATj0BrkSbdkdTsfLGgsmj/tx/FLU9aV7a1ns9FFlLcDy47h1SEskLPhXf2Qk19gWN7FqFnDewhgk671DDkD3r4B/bH+Otn4t8Z+DV8JeDtW17Rfh54hi1+TXtPZLnT7+ERIzrBKuVUoQykk4BVq+p/gj8W7Txp4J0HxLcQTWdnr1rHcW0NxJHm0Qlsh2HDdOtetVputQjNbpWavtb9epzXdKfvbM7z4geHdQ8V+Er3QNKnhhuroxCN5WKoMSKxyQCeg9K808Laj4T0a0mm8PRXcF5bTNazy3sgaMyAASbcnoSOK6HX/2kfgx4b1M6ZdfEfww9zC7JNGNatlaGRWwUcFshgR0NeKaX48+DEWpXI8S/FXwhqOj3U8ty9lHrEMbeaxyjbw4PHpnmvjs9yPG46dOphIe89G30XR+W72PeyzH4elSnSxE7RWqS69157Lc7HxYukXVlaxXvmSrcXSwwtbyDCysCFLEH7uTzXsfw98N6j4S8IWOgarNDNc2hlDvCxZDukZhgkA9D6V81an4++DU2p2w8N/FTwhp2jWs8NyllLrEMjeapy7by5PPpnAr1kftR/CTVJ/7N0fxxoEt/eP5NtHFq9tIzSucIFUNljkjgday4a4bxmW1KksRB32Tvo11/JF5vmtDEUYU6Mrrd6ap9PzexoeNdWu77V5rCYp5VnKyRYXBwQOp79K+ebm2e+/bW+Et7pYa5trLTdXjvZbUGSKCXypsJMyZVHPYOQa9L+JvjuLwX4S174iapay6gNItjfTwQsqPNhlGFJ+UHnv6V4N+xx8erHwp4x8YQeLfB+q6Do3xC8QTa/Hr1+6W+n2ERidkWeRsKxc7VDA4JZa+/l+6w72va3a997HzNNOpPmS2PvkZAFKAM5x+lY3hnxj4S8a2MmqeD/E+la5ZxSmCS4067S4jSUAEoWQkBgGBx1wRW0M4zXz7TTszvuJikNfMvxa+LnxK8Z/EnxD8HPgz4ytvAus+BIodQ1TU9StobuHVIZ4VMcMKFWZGVmBJPWua+EHx/wDil4M+KWl/Cr41+KT42vfGeoR2GkXljaQWcWnNGrNK0ihFaQPuTAGcbT612LBVJQ501e17dbfltrucjxlGNVUW/eZ9X6ZotjpEt5NZiUNfzm4m3uWG8+noOelX/wAKAMjOKOlcjbe50RhGC5YqyEo/Cg0AUihKKXNJQAUo4pVHekNAB1oGKSloGFHakpe1AAaSnH1ptA0LmikooAKWkpaBCUopKUUAOpR+FJjuadQSVdQ1Oz0tI5L2UxrLIIkO0nLHoOKst0I79KR0WQDzI1YA5GQCAaKhKfM7vTp+pb5Wlbc+G/2i/BHj/wDZ/wDF/jD41eELDUfE2l+NbuTVdZa2jW2j0KOEKqebIS3mBzI2CFXG08GtL9mD4S+M/iL8QfDv7RPjHSb7wsmgJIdOsrqETf21b3du5FykwZdijzBxtOfbNe4/tggf8MwfEojGf7Bkx/38jqX4d+P/AAn8Lv2YvA/jjx3qo07RNN8M6Obu68l5dgeKJF+WMFjlmA4B617H1qpLDJJe83y+drf0v+CecsFRWIde3vC/HT9oDT/hHAmi6Do6eKfGdwkVzb+GoLryLqSyZmV7oEow2JtJP0r5N1Gx8beI9HXUfiR8QL74y+HhKZItHvIFigtbhQf9I3KclkUun/bQ1zc+r69/ZGr6t461S8n8V3usy3Gi391cGe7XRJXLRpHNkmOIgsfKyMZPFdRe6tqni66bwT8LbCNraGMXjvaSfZmYEbZAVbaMZYZ9a9zB5dTwtK89+rf9aGGIxTve9kj1Hwd8LvCHij4FXdxplvZ+HrLX9LvrPTtOiiaRLOQmRCyHcNxJy2OOtfJuoaj8fPhpqc/w+0D4sa/Hpfh9vsNokEKJGsa8gKpzgZY8ZNfQ/wAK5/EvgG8v9D8dXl7a2FtbotpaPK00MUjPubYqEqpIOSR61yv7Q3i74Q6dNo+oalrcel3F81w7yxafIXuGHl5LkJkkZHX1r47J4Vcnz6tg1TlLD1NVKzavbmTcndvT3d93rqexjcdQx2XQrupF1Y6cqavbayivv22Pny7+Hser3Eur65eLd6jfObm7nmh/eSzOcuzYPUsSTUX/AAq3R+/kH/th/wDZV0X/AAs74JnhviDP/wCC6b/4ij/hZfwR/wCigz/+C6X/AOIr9EWIpf0j5j6xLtL/AMBf+Rzv/Cr9G7Lb/wDfk/8AxVS2ngBNHuYtX0K6W01GxcXNpPDDiSKZDuR1yeoYAit3/hZXwQ6/8LBn/wDBdN/8RSj4mfBIdPiDP/4Lpv8A4ih4ii9P0D6xLtL/AMBf+Q611T4/fEi/j8Aa38UfEFzp3iBvsdzDNGjo6HkgqMZGVHGRX0R4p+G2neGfg7DZ6/HHrVpptjZ29xZzRGNZyrIozgnGDg49q5r9nbxb8H9Tn1e/03Wo9UubJ7Zkll06QPbMfMwUJTIJ56elanx68QXeqfY30PUrl9IS2KXsas8cZk80FNyHG49MHHFfnWc0sTnWf0MFThKFCm03KzSb+J2krNNr3VrufWZbmGGy/Lqlbnj7WenLdXXRXi/v21R4Xpnjj4rfCy2l074X+PtV8K6FPcteS2WnqgiadiASdwJ3FVRfoor9Bv2cv2nPDHx+0loDDa6H4pgE0tx4fN4bi4jtY3VFuCdija5YH2yOtfAUkUF4vlzIkiHna2Dz9K5fQte8SfDvxZpmtaHrN/ocsd7ajULixuWikexEqvKjlDl0KrkpznHSvuMwyyliafuq0l/Wvc8KhiJKWp9hftK/Dbx98K/Hnin9obwNY6h4mi8Twxpq1jaRLCNHtbS3Um4klJbep8s8BRj3rnv2avhx4z+O3jXwr8dPE+k33haw8J3ceraW9xELhNfSZXVvLkBXywmxckqc7hwK+jviP498KfFH9mLxz448DaqNR0TUfDOsG1uhC8W8JHKjfK4DDDKRyB0pv7IA/wCMYvhocf8AMAi/9DevnfrU44Zq1pJ8vna39I3+pUZYhV7e8ewDgAHBwKTFOrJfWJk8TQ6D9nTZLatcbyTuyCeMenFeLVrQopOfVpL1ex6UKcql+Xom/kjUxTT6U4jFN71qQFFGPWigYD1oBoxS9KBMSkpeoooGJS9qSl7UAxT6Cm07NNoBBS0UlAMKUUlLnjFAMDQvWkzS0APGMUhYKOSOOaTJrI1fwvpWtXS3l6s5lRPLUpKVGASRx9TWNeVWML0Ypvs3b9GVTUHK03Zel/1RkR6tCutnxQ00x0u6jWyiGDnzgR1TsODzXX5HTIOPeuYjvdbuGPhyaS0/tFR5s7hMRG3PGF77+fStLSPDWl6DLLPp4nBlUI3mSlhgHIryctqV3JpK8W7yb0ak90lrfXpdW7s7sXGnZXdmlp1uumunTr18jzP9sMj/AIZf+Jf/AGAZP/RkdfOvxD8YXniH4efBX9ma+itl8OePvAtndaldxA/bYXtkSSMROSUUExrnch4Jxivav2rvHGiax4Ou/gLpYlvfEXxCtrjSLOS2CzW+nzoY3zeFCXhUjp8pJweK+I/F3w8T9n/4r/DhtHWddUm0ae41B7iV54WugrRuYg4GE5OB9K+6yulGaipb3bS+W589iq6pz9n1aNHxTql1qupRRTxxqmmRLp0RjByY4iVUtn+LHXt7U34xfH7SvhLZW/w3+HEIub+GeK8kuNRs2WVo5kYsplQrkBtuFq54QsrPXvEMkGqB3SSOe4PltsO8fMPwyelfPfh+/wBV+KnxGHiXxOYpLiNIVJto/KULDIoUkDIwB1Ne9i7Sap9tf6/E8pU1iKvLLZb/AD2/Jm/c+BPjb8WriX4gtfJBBquNsdvrDwqDH+7OEZiR9z1rOHwl8QaR4l0LRfHl/LNBq9w0SYvxcvGFGWI3ZCnle3NerfFP443eh6ofD3gsRvd2s3+lTSQJNA8bIGURkN1BPPFeE+IZtZ1/V7vxDqSj7VeSmaUxrsXcQB8o7dK5IytvoejGkoq0FsTePdG8FaPqg0/wpLeT+R5kV59rjUbZlbGFIAyMDrXMeTF3jT/vkVLIrhiHBBpucVstgYzyYv8Ankn/AHyKPIhPWFD/AMBFOyadGjOcKMmmFgiNxbAiwv7qy3fe+yzNFu9M7SM4/rWh4f8AFPivwt4gs9f0/UJdQe23/uNRuZJYHLKV+ZN3OAcj3Apkel3jrlYmx9KgmgmgOJFK1HNGWiYpUuZe8tD6d+C3xt8P/FPTbj4d+OLG30/UpZ5r6N9KsCp8qJFI/eMWxli2R6YrivFumJNH9tLvmRhCRxjbg8/WvGvD3ibXvBHiWHxR4eltkuFia1zNEJBtkOG+U+3evqb43eE9O0HXH0PQQ6QRW8F0RNKXOWQlucevaujCS5Jun31/zOBU1h6vLHZ7fLf9Dtv2cvixreqfAL4sfA64tdPTRfB3gXULyxuFVhdSvcGZnEjFtpALHGFH419Y/sfkf8Mw/DTHT+wIv/Q3r82vgr8JrX4v+JfG+lTxXRvLHR459OaKZ441uXO1TLsBLJnGRj1r9A/2TvHeiab4NtPgRqSzWPiL4e2tvpF490Fht9QnYyNmzLEPMoA5+UEZHFeDm1KEOdQ35rtfI9XDV1Op7N7pHtmszeJ454RoNrZSxlSZDcOVO7PAHPTFYDDw9J4duLmW91AKt4BLMo/epL3RT12ZrtjzWK+kXT+KodZUxfZUtGgK5+YsSecYxjmvh8wwM6suaLcru1nqo30uttFu117o97DYiMVZ6W1utG7dHv8ALt5ho8vimS5ZdatbGO38vKtA5LFsjGefTNa54paQkmvToUnRhyOTl5vf9DkqT9pK9kvQTNFFFbEBx3oo59aSgApRR7UoOKAYn4UdqPwo7UAKfrTad3xSHrQAlFKKKAEoopR70AJS0GgUAFKBxmsPxX4ssPC9i0spjmuyoeG1L7WlG4A4OD0/pV/R9YsNbslvNPuY5U4V9hzsfAJU+4zVcrtzdDFV6cqjpJ+8uhIumWSak+rLDi6eMRM+48oO2OnarT/cP0NAxnOOfWlb7rfSs4QjC/KrXd/mbSlKXxO58Z/BzTLeH9qP9oXxVLEGOieIbO42qSrPmOQduCfrXlH7ZHiO51/45eA5J3Yomk34hUgZRDKxC5HWu58I+LToP7Sn7QWnySmK31DXrVJ33YUKqPgkY5615r8fdY0M/HTwBqktvBq9rBpV8JLfeQrEs+MnHbIP4V62W+5jq1WEG5Ll001fsoaK7sr7a2PJx0qrxGHpTlaDjL5e9Le2u+vUq/DtGTxHkr/y6T/+g18y/CrxRD4Wvr+6ntJbhb60ubILGwUguRhjnqBjpX2dpXi/wf4o16K38PfDiy8OyLYurPBcGQuyj5m5A+9kflXw54SspJ32xrkiV/8A0KvcliKlVynWpum+zafz91tfiZUaUY4mUYSUrqO1/wC9pqkfUn7MX7Ltz8Qp4vFXieJNN8K6aIr65ub6CWO3vrdJMTRxzLgAgK2Tnj8K+otd/Zz/AGTfF+j3nhv4f3/hi28R38Rh02ZNckuTHMeQfKEp38A8YNfN0fx58Z2HwN0P4UeGbe70hNNF3HfXUNyCNQgnLkxNGU+UDef4jn2rxPS/iN4l8GeIbfWdJ1Gax1Czk8yC4iwHibBGRnvgmvk50sVjqsqina2yufQuMaEEpKw342fCPX/hb4nvNF1vT7mBY55o7W4kt3ijvI43K+dFvHzISOD715aete6/tC/tCT/HG18KtqWmyQXvh3Sf7OuLqS585r6QsGaYjauwkgnHPXrXhZ5NfTZe6zoL26tI8vEcqneIgHPSvVfgh8Ide+KHiaz0fR9OuZ45J4Y7m4jtnmjs45HC+bLsHyoO59q8rGAea95/Z4/aHn+B1n4q+wadJcXfiHSv7Pt7mO58lrKQFmWYfK28gkHHHTrSzF1lQfsF7wYblc7yPtnQv2eP2S/B+j2fh7x7f+F7nxDYRCDUpn1yS3Mkw6kxGUbOCOMCvlv9p39l+8+H9zJ4r8LxLqXhTURJf2t1YQyyW9jbvLiGOSY5BJDLhs8/jXkOqfEPxH4x8R3OsatqE1/e3svmz3EpBeVyMZOO/Ar3F/jv4zv/AIG638J/EkF5q8eoraR2N3NcgDT4IChESxhfmB2DuMe9fNQo4rA1Yzc733Vz1VGNeDUVc+OtXjMACEfdmT+dfZ/x3jaTxvcsBx/Zlt/6KNfIHiuxlhlxIuMzJ/6FX3V8VPF3hbQPFtxbaz4AtNbf+zIP3s05QjMfHQHp/WvqfrVSjKNSjTdR2eicU+mvvNL8T5+pRjLExhUmoaS1d/7umibOM/YZ8Q3WgfFjxrJauwVtKsRMqgZdBMCVyele0/F7TIZf2pf2e/FcUYX+3NfvbjaxLMmI4xjngH6V4T+zLrWgH4ueOtUtrW30a0uNKshFahyyoQ4yAcdyCfxr1fxX4ufXv2lf2fdOSQyW+n67dpA27KlWjXkccdK8bMkp46jVqRak+bTs/ZS0dnZ220vqaYKVVYjEUoSvBRj8/ejtfXfXofdK/dGPSnAUifdH0pa8u56gjYpnWor2/s7BEe9uEhWRxGpfux6CpyMHBHP0qVKLbinqh2aV2NooH0oxVAHFGKBjvRQACl60lLx0IoBiZNKRgYNAFB70AB9qbTqbQCFHqaKXIpDQAAZoPWjOKKAA0o9cUlKOlAGP4l8Maf4msXtbpVjlZQqXKxq0kQyCQpPTNX9P02z0u2W0sreOJABu2IF3MABuIHc4qyKWnzO1jJUaam6lvefUKXHBHrXjXxE/a0+Dnwu8fw/DTxVe6yutz/ZNotdLeeD/AEk4izKDgcnn0r1LxN4l0nwj4b1XxXrUzLp+jWk97ctEvmP5USln2qPvHCnAHWrdKpGza328ylJPqfIHx9+Dmt/CXxp4n+NeiiTVvDni26k1XxddXTxQroEMQVY2iVTvnDF2zwSNo9a+Xvi1rNjefEDwRq9vOGsbrS554ptpw0bklWAxnnIr9T/B/izwn8WfA+neKtGiF/oXiC0W4iivrUAyQsSMSQvnHKng+lfBf7Yv7KM/w31W7+NnhK5uLjwyhnvNaW8vY91lPcXIWOG0gVFxCPMA2joPpXtZTXp067hNWk3q+7SSV/NJJfLucGMw7rThWvpFNJeTu/zbMX4Rxh/Fa4wQbG4YH22Cvl34cXlpBc7rjG0TPnP1r3jwN4xm064i1nRkjkcQm32zocYdQDwCD0rxv45fD3Rvgv8AFafwroN9qM+nrp9rdLJdOrv5kylmBKqq4BHHGa9jMKXtJcr+0vy/4c5MDU+r4pyfVL8L3/M9oTxH4e/srAMe7b7V4d47vbS5v5GtAAM9qxDrt6V2rK2OnWqE88lw2XbNePgcq+qVHO57+MzJYmnypEe5jwTRmjH50Yr2jxxuTT1Zh3OKNvY0UDudb4Gu7S2vla5wRkda9yPiLw+mlbSUJ2cdPSvmW3nkhfKEg9uK6ywttRUQ3OuTNHp0ihmaKUGTDD5cL9SK8XH5WsVUU7nr4LMlhqbhYf8AF6C0s7yBbeTeJ/KlzjGMt0r6V/aIkt7fxpNJNIEDadaoDjOSYjgV4F8GvBGkfH/4wQeFvEl9f22nQ6ZdSrJZMI3LW43JkuGXnPPH0xXd/Fjxtd+KtTa91OOKO6RI1dYUITy41YA8k84r18uo8lRJfZX5/wDDHg4yp9YxKl2T/G3+RmfAzUrfRvF3jLUdRk8q1tNLhnmkwTsRWyx454Ar6y+AHwe1r4teMvDHxt1tZNJ8PeE7mPVPCNzavFMmvwyq6yNKpO+DaUXAwCdx9K83/Y6/ZQk+JOqWvxs8XXNzb+GWaC90RbO9jzez29yVlhu4GRswnyyNp6g+9folZ2Vnp1rHY6fZwWttCu2KGCNY4419FVQAB7CvGzjEUpVrQ1km9e2jT/BtHXg8PKnUnWv8SSa8lZ/mkTAADA7CjqOaKMV4Z6Byni7w7qWpzw3Vjd3EgMsYa3DgJGBnMgyetdBp9m1haR2kl5Ndshb99Mcu2STzVo4pvOa46OBpUa88RG/NLfX+v62sdE8TOpTjSe0Q70UuO9NrsOdBSikpaBhS4ptLn3oAUdaRqB15ooAU9KbTmptAIUUp+tJ9aM0AxKUdKPrRQDA0Ckpw9qA2FFeJ/tg/Ffxd8GfgvceNfBM1nHqa6rY2Qa7thPH5UzMHG0kc4HB7V7ZXkf7Uvwb1j48fCW5+H+ha3ZaVdyahaX4ubuF5I9sDMxXanOTnit8M4KtF1PhvqZzvyu25+f0PxGTwTpj6H4OhceEdQ326Wd5CJ9SjupxiaRmJyIuu09uK59PGHjq7m8OfCmzvrNfDfw31BdV01JoyZ90rb33ycmUbmbAIHGKh0qyvNH16dfG+gX+heJFg2ypqaNbTG3yPLPlNghTjIOOQK0N2hwX0+paeiXWp6gqwrFBLulunHCRxpnlicAADJNffOnTlFTdrLW543NNPlW59OfsCeIbe5+Ivxgm1fU7OK91S+01oYXlWIyvifIijJye3Cg19YfEz4beGPjB4Lv8A4eeMUun0fVmhFyLW4MMvySrIuHGSPmUZ9q+IvgJ+zPf3Wn6t8TbrUrLQfH2pLb3/AINm1GGVZvD95l1czQH5Zjtx8pUgelfVnwf+L02sSP8AD74hQzaR4u0iQabHJqRjtm8StDGfOv7GHCs0BZGPAOAfavisVXpYytLE4OV0nv5rS67pNb+XbU9WEXR/c1VaVlp6n5peG/DOvW/jHVPDjBNIms7u9jtf7VRoN9rFIVQ/OAWyF4YDBINdlb6x4L+IHhiHwV8SYL+bw1a3b31vHYSLDdC75UFpM5KbWf5fXFfav7Un7LemfH2yi1zQ7uz0nxrbLb2lvrN808sSWSO7vD5SttJYucNtyPWvhf4kfs9fGL4SeJJPDU3hfWPF0Frbx3kmuaPpM5sgrAsVLFTgxhfm54r6HCY6ljk41ZW0WnZrd363uvS3mcWJw3uqy173/q1v1MrUP2RNQ8R6nPr/AMJvEvh7TPDN3tFna69qjfbo9oCv5mEI5cMRz90iuC+JPwL8ffCttPXU5bDxF/afm7D4e8278jy9ufNwg253jb64PpWyvjWNZVDataSKWBbmP5h9fpXbeDPjjrHg0Xcfg3UDbG72faPK8p923O3OQcdTXY8HNawnfyf+f/AONOtDrf8ArufPTaT4lTG7wd4g/wDBXP8A/E1IuheLHAdfBHiUqehGkXBB/wDHK+pI/wBqT4nIfn8QXTD3ih/+JrRh/bF+MttGkEHiy6SJF2ov2e3OB/3xWcsNiuij97/yLhVqfaivv/4B8mf2B4tHTwP4m/8ABRcf/EVNa6N4wguI7iHwP4l8yJg650e4IyDkfwV9Yf8ADZfxpJ/5G66x/wBe1v8A/EUv/DZHxoPK+LrsH/r3t/8A4ip+r4vtH73/APIl+0a6Hjnw7+H3xd+KR1AadNo/httL8rzP+Eit5LMzeZux5W5DuxtOfTI9a6tP2XtattWtfEXxo8T+HNV8N2COt3a+HtTZb2QOCE8vKAcSFSefug0fEX47eJ/iA9tL4u1hJ54DIYnuFjQgtt3EBQB/CK4T/hNNrgtrVqu3nI8sYH1rWGCm9akkvJf56fkZN1p6p2X9dT1LUda8F+APC83gb4Y29/B4ZurtNQuI9QkWe7N590lZM5Ee1U+X1B9a43WvDWsXnjPS/DeE1aW9vLKK7/spGn2Wssiq5+QErhW5YjAOK6H4afs7fF34u+I4/DsfhfWPCEN1bSXseuaxpE4smVQGChgoyZA2V55r7m/Zc/ZX0n4BWcmu6zc2eq+N7lLizudZsWniiksnkR0h8l22grsXLbcnHWuTF46lgUo0pX0endu1nfpaz9b+R14bDe601r3/AK3v+h6r8M/hp4Z+EHguw+Hfg1LtNH0lphbC6uDPL88rSNlyAT8zH8K6k/Wk965Dx/qXivT2sB4ajuG8zzPO8q3EvTbtzwcd6+RV6s9Xqzur1lhqTqNNpdty5Y+O9KvfELeHIra7FwskkRdlXZlM55znHB7V0pPHFfP1nf8AiKLxC17ZpN/ahkkYhYdz7yDv+THueMcV634CvfEN7pM0viNZhcC4Kp5sPlts2rjjA755rWtRVPVHl5bmUsVJ06id7uztpbs/M345XkeRGiZBG2AT/F7in8jvTjx2puc1yxTSs3c9t67Bz60YozRmqAAaM0maWgQUfSjgdKM0DCl6g0nWl4AoADzxSZoOaSgELRQB60pNAXEoxSUv40AwxQSKDQKA33F/GgUdKPegR88/tY/szeGfi34bvvGGlz2nh7xTpsDXdzrSWZnuLu0treUi0PzqFUnad3ONvQ18dfsueEPD7WOnfEXxg1rrT3eyawguUK/2ZcRTn9+jg/M2FHYV+pM9vb3dvLa3UKTQzo0ckbqGV0YEMpB6ggkEe9fHn7QXwH1X4Zajd/Ez4YaYJ/DM4D6zo0fk2en+HdPt4Q0lzbxqQXZtrMyqCSSeK7YyljsO8DUqyjF22drr+W+6v5W2t1OepUqYT9/QgpSXf899156eR2X9opqQW7imEkT/ADRsDkYPoa+Vv2x/iH408J/EjwP4k8MeJr7S9Y0rQ7yKxv4WXzLZGkKMEyCMbSR9DViH9qfwnoml3MfhXV7bXdSkRRY2M5mjR3B+6DjCggn8q8V8YeIbvxm9zJ4nnludU1u982CK4kaX+zLZmLyR27N0RTxtyM+le5luVxwtoQilCKsl/X49z5jCLFVcS8ViG7ve/X/hvu6I+wdN/aR+NPxtm0n4JaP4f1n4Z+J7vTItYXxEl4l3PcW8CAuRCUUbZjkk7uPQ15J4z8V/tY2PxYm+EelfGjxd4wjjsba8v1iiijD2kpCyq6c/LtbaTn+Ksz4HeNxb/tF6Vfya5cyR2Xha7s0uHZywVV+VR3A46dOa9s/Z60+x+J+pSftHX161nrespJ4afRoE328UEEqBZ1kb5y5wMr05r5PPMwrZJjKvs0vZRprRpW9pJvl1+LaMutlZH3OAwsMZRg5/E5bq/wAKSv5dUePfGH4U+CfBGl6fZWHwjslvvEdxJpdhIm5GgmKfI6DJ3EEjA46da8K1LwVqXh24bRPMl03ULQmK8Bjw7OP7wzwRn9a+vfHHm2n7QnxF0rVJG1az8LWFlqGmWt8d8dpOYY2LxociNj/eUA1xPinTfCevGz8SWNwlzrGr759UtGtsLaScBVVyPnyM889K+g4ZjUwWX0pYuTnOpq3eUrXV0ru9rLS+ib82cWbYiOLxUvYxUYx2SSXl8z5ektPFyzPCk13IqMQHwAGHrSiz8XnjN5+lfRkvgzSJYltriKK0eYbldYRuwDzjirtt8JbK7t/PsruSZA2wlYxwfT9RXo1M3w8ajpKp7y6X1FTy2tKCqODt3tofNH2Lxf63n6UR2ni1pkhknu4lZgpc4+UetfTFz8J7Gzt/Pvbt4ULbAzRjk46fpVSPwdpHlG1toYrt4RuZ2hG7BPHalTzehKoqXtPe7X1HUy2tGm6ig7d7HgB8MXeoK9leXjXtzJ8lu5TmM98DPOf6V7v8Evhj4E+I+g3sV38JrGafQJotNu5yWdrqTy8s7DI2k4PHPXrXceGv2fta17w1qniiz0QBrCCOe1MflDzdxI5JOR0rJ+BMGrWf7Rnh7wJDe3OnW1+98dStLZ8JPNHBL80iA7XYFepzXm8RtZhl1b6lVtUpK+kmttWtGr3WmuiZWV1XgcTF14Jwlpqk/wA1p3IrvxL+0voPxSs/hRb/ALQfijTrefSH1G1PkR7beFGZUhVO4AUAHPavo34QfGPxt8Lb9Ph1+0dqF8YJT5tl411uZYlvru4kXydOWFFOGClyDu5CnivLP2jdLi+HGvQ/tA27fbr7S4ofDi6ZOAlu8c0r5lLr84YZ4HSov20PEcPiH4R+FZbWdlP/AAl1njU0DCdCIpehPPy5yPcCvjMuzrEZhVwkKlnCquV+6l+8Wstknezjb7L16ntYzAUaNKrKEbSi77v4Xtu7bp+Z97kFWIPUcGg9etfJ/wCz58fbrwc+mfDj4o63cXukalcLp3hXxVqM01zf+INQmnJeCVAG8vZv2hmwMKOa+sSCCQQQR2Ir6DE4aphZ8k/+HPDp1FUXMjj9O8Atp/it/E39reZumll8nycffB43Z7Z9K6/p1oz3rO1zW7XQbA6jeQzyRiRY9sEe9sscDj0rFylUauZU6VLBwbjot2aDcimUoOQPzoqToCkoooGLR0oooASl/CilwO1ACcjmg0Z7YoIPPFACmm044IzTaAQvJ4oNJS49aACigjFHWgYlKDijAooELziqmqapaaPafbb1nEQdU+RNxyenFW8e1BAPUA1FRScWoOz6dfw0HFpSXMrocvQGo7m2t7yCS1u7eKeCZCkkUqB0dSMFWU8EH0PFPyaassbSNEJELqMsoYZH1HaqvYm1zhvHfwP+G/j3wfqvg298NadpkGrW5tnvNM0+2guoASDuik8s7W464718afF3/gn3438P6rp8XwBK61p8tu76hL4k1aGOaKcPhVi2ovyFOT71+g4NMSWKUsIpUcodrBWB2n0OOhrtw2Pr4V3pv/IynShPRn5IP4U8U/s0/GCyX42WdrZzT6FNLH/Zcv2xTHKWRMlcYO5GyOwwe9eo/Av4kaB4A/ZjGo65PcxR3mq6rY2xtoTI4mdWKE7TlRx97tX0B/wUbiD/ALNVyQo3f2/pS7sc48x+M14H8LPhZ4P8Gtr2oaLFeCaXw/eRN59yZV2lAThSMA5A5q8fltHPqCrV203KPNbqoc1ku1+ffXbYzlnbye1NRvpK3q+W9/uKHhvxBfaf8FdA1DbFdX2ti7tL27ud0k8iB3AzITuYgcDcTgAVW0K2ZraS4VQXiTcuRxWXocyN8D/BUCTozx3F3uQMCyje2MjqK3vDhMtrLbRsqvKm1SxwM+9fR5lzwwkvZb2dv0M8tUJYqPtNrq59ZfBD4SaU+jw6rJF58eoJFc3Rn2OY3aPO2MFeFyelafj74XWLT/2z4Qt915Gi2/kTFY4CNx3MQoGW6YNZnwe+IENx4fXQgWhFmsVtOsqqDK6JjdHzkrx1xXsdi0UsYZSpyM1+Ge05p8i0qXu297+XkfeYurXw9bnbvDZLpbzPJPCXwlhVzr/iGIC/kRoGto2V7dUBG1gCD83HJrE+K3w50ltHl1FIfs/9nJJcweQEQyOqZ2yYHK8dK95vDDFEzMQAATXiHxe8b2drp8umEPIb9ZLaERqD5bsmN0mDkLz1rmmqsMTFxk3Ns3wGJq4qTUvgtt0SPnGTxbrejaBeWUE7Imr26LKBI48sAnGzDYHWvHvF09xb6beapaXU8F6mDHcxSskqlmAOJAdwzk555zXpXiiQJbRWzspeFAjFTxmvKvHjMPDN/t4O1f8A0IV+9ZPTthVKa95pX83bqfn2aSX1lqD91PT0uei/tCfFfSviB8CIoPD0sslpa32mQXMlxC0cpuIx8+Mn5l5HPfmvMfF3xF0nWfGs3iWxvLy40Sexhs7SC4RtovVAG7yScLz/AB9cGvZ/il8K/CHi+XQtW16G8a4i8P2kS+RcmJdoQkZUDk5J5rx4fCnw7Zfss6B8YdOW5XxPrfjKfw3K8twWtvsuJNuIsYDZVfmHPX1ryslyfCZTyyg27Sla/Tn5b37/AAb6egp57LNoSjy8ukeb5c1rfeT6Hq/iC08zTbnypPEHi9P7Hs4i7Pb2VyxxHLA+f3DZK5kB4r6m+H/xJ/aa/Z/8FeGE+LWi+EZPh7oVrjUtTgvJr7V2s0J3SY8z55dzqOnTtxXDfsz/AA00f4d2d6+oMH8RXMYhuZluS9u8aykoI1YAhumTivoG40PSPHnhDxD8N9fWdrXxRbpYs0cvl7F3ZJL9U6DkA12ZlioTlyyiuVb3/NHg08zar+zpbd/+B+C+8918LeJNM8Y+GtK8WaK8r6frNlDf2rSxmNzFKgdCynlTgjI7Vqcg5BxXzv8AsleOPEN1D4u+Gfi67soIfBOtDw94agaIQTT6dbxFVYFiGuMBBmQDnmvoivnK1P2c3FbH1EJ80UxppKc1NrMsKKWkoEFFLij8KBhRmkpcUDFA70HpSdKO1BIGkpxptBSFFKTTaKBWF60ppOhpeOlAB24pOmDRQKA2FzxR3pKUUCKl5q+m2JeO4vYFmVdwiMgDtxwAD69q52xurm01OTxNcabcJDq2yFomXD2gTALyHpt4zW5qHh/R9Sla6ubGFrkqFWZgSykD5T17HmsS2Gp6hfP4ZutUkk/s7bJdTsM/bUfrGy/wjBx1NeHjvrHto8/f3Lfzf3r/AN3m8t+tj0sMqXs3y9vev28redvP5XOmtL+xvdxsb2C42Y3eVIGxnpnFR6fo+naXJdS2Ft5TX0xnnO4ne578nj8KNO0fTNJ8z+zbGK283G/ywfmx0/mau17FF1eRe1tzdbXt+J51SNNzvDZbX3PmD/go0239mm6I/wChg0r/ANGPXl3wyuNK8QzXBs7y3vbG4sZLd3glDIwO1WXKnrzivb/25PAvi74ifAW58N+CPDt5repnWdOufslooaQxRuxdsEjgAjNfK/hfwj9tuDr3wg+KI0LQYYzs0zTbXfDc3EZBliDM2Q0jAKTjgmvT/tPDZfhorENpNvWzaT0sna7TfT0Z52LyOvnF3h7c0Ol7Np9V6W/EyPir4FtPhNqlpPpDwjQtZuVstP0+MMZLR1RS7PI5JcE5IGeM1b8BW8eq+ItP0e41a10yO8mERu7ptsMHBO5z6cfrR8Wrn4tfEHT9Lv8AWvgnrHh6w8PXb6ndXM06yokIT5y3AwFAJJ56dK5bVPiX4AutI0m0sYtPsbyxidLy7SZma9YkYZhj5cYP519BhsVHG0FCnJT3TcZRfLo2m9de3XftdnLhaOIw0E8SnGS6NO71/wAv6ue3Qal/ZmsTQ2Gr20t9pksltaahH88RG4qXUcgqwzj61738NPita6vD9juA1tPHuDQzOivLtUZlUddpOa+J9G8QI6R3UF0jRuAysHGCD0Ndfa+M57dlutN1RbK+RfLW5Qguqd15PQ18dxFwpLEv2+H/AIi/E+wyvOaUofV8V8P5H1X8SPitb6Qv2S33XMsm0CGJkZ4tynEjDrtBxXz/AOIvEUsssk08y3Wp3QEc88alfNxwuF6DjFcxeeNJboG61DUxeXzL5bXLsA5TsvB6CuO1XxP9mZrx71YhD+8Mm8fLjnNLh3hWWFftsRrP8h5pnNGNP6vhdI9+4/Xrqc3MiSqysp+ZWGCD71b+E/gS0+LOpXdzqjxHQdHuWstQ06TcJLt2QsjJIhBUA4OM84rBtPiV4IGmazDqYsdQv9QRBbXskxDWjAncwGOc8enSul+El18Xfh1p2qXuifA/WfEVj4gu01O1uobhYkeIp8hXg5DAgg8delfZYrFxwdFxqSUNbJuUUpaJu13021s9Ox8diaOIxEG8MnKXZJ3Wv+Wv/BPQ/iXqOh6PJFLLqdpBY2tnHarI84CIRuVULE9cAD1rX/ZY+Gfhj4pfsVf2Z4r0OTVDpmua3q2mRRyyIy30QbyGURkFzubhTkEnoa8q1zwLZaBM2tfFb4mR634fu13yaZqFpsht7uUkxxllYktGxKg45r6z/Yf8CeLvh38BLTw5438P3mi6kusajcfZLtQsgikkBRsAnggZFeDHNsPjKDeEk2ouPvWaTet0r2bt19UdWGyOvlK/2m3NPpe7SXV+t/wPl34Yaprw0K3b4iz/ANl+JtJjN3q1tqMQtri1XeWR5YiB5YKbSCQBgg1119+1l4O8GzWkFv4S1LxlyRdyaNeQsny9CcZ27snH+6a0v+Ch3hrS/Dp8MeJfDFvHpGseONWk0nX7+3B83ULVLZQkcuThlUdAMdK+VfDV34Z8O6nN4UtXtEuVWKN5UyHuJfmypXsVGO/8VaPIo8QT9vjJv2OloJtJ23va1/e1W5tQrUMppuOGpr2rbfO1qr/y9tHbSx9A/Dj4pyfFv9s74W69/wAILrXhm3tNP1WK3i1UAvLG9vMwaMgcqOmfWv0FzX5YeJfiJa+EvAl94r03xUth8QNFRIfDV4kn+m2tsxCzrDwVClS4OR0Jr9OvCV3Pf+FNEvruZpZ7nTLSaWRjy7tAjMx9ySTU5hllLLIU6OHVoRTSWr6t9fU0pYmeKk6lT4n/AMMa2OKTqaM9qSvMNhaPaig0DsAopKKAAUufSkooAXrR0pKcelAMDikpTSZ4xQCAClx0pM4oyaAA0uKQUpPegGIRiijOTR9TQAoFGOaTNANAtRQPeo0tbaOeS6jt41mlADyBQGYDpk96kH1pc0nFPcE2th30Gap6fq9hqkl1FYzmRrKUwTjYRsf05HP4UupWKanYT6fLNLEk6bC8TbXUeoPY1ynhLwLcaNq1zqV7dT/u7hjaqtxuWWMgjdIMctzWkVFxbb1OarUrRqwjCN4vd9v6/HY7OWISxPGeAylfzGK+Atf+GWr/ALLeoxeG9SM1x4BubhF07xLclBcXGqXB3m1MERJVVCthyAOOtfoBnivkj/gpWWPwU8NxozKX8X2i7lOCubefkH1qVg6eZL6nV+GT+aetmvvZ3YfF1MDU9vS3X4rsYWtQJ4rh0rS9c8UajpVtpF2bm5ihBkTVoycNa3KnhoiMgjnIJr528eeDU8G/E3WdRv8AwxpVpoXiy/Z/DKPawyRywxqNwjjGfKALDghc1T0T4heOPh8LPR5YLO88NWs+Zby6aSa+aEtvlP3huYZbaMdhW94v+MPgj4naHceBvDEt5NruqRNaaUbuzMKRSsQeJWJ8oYU8ivPyvAZtwrj488Oehqm0tFG9+Z22fXW9ldKx7GNq5fnuGcqU+Wpo7Pq7bLv20tqYM2gfD+Q+Y/gZRM/zSPHqVxGrMepCD5UHsOBUkWgeAUHy+DnH/cWuK87sLnULG7n0+a6kF5pMptLj596+auVbBPDDg81ot4i1dP8Al+x/wFf8K/V406VWKnFXT1Ph37SnLlvqjtJNB8AtyfB7/wDg2uKhbw54AkVingoiTHyO2pzuFbsdp4b6Hg1yK+IdXk6X2foq/wCFZ17d6hfXlvpkN1IbzV5RZ2+X2KZXwq5I4UZI5pSpUqUXN6JBH2lSSinqz0v4a+BrbxJ8S9K1DTvD1le6F4XvlbxKrxR+XFE6tsDxt/rASp4UHpX0Xo8a+FYdW0rQvE2o6rbaxdi5topsxrpMYOFtbZR92IDAA4xivCvCfxi8D/DPRLfwN4mkvYdd0qJbPVTaWZlSSZSTzKpHmjDDBNc1rnxG8bfERb/RoIbOz8OXNx+6vLUyQ3qwht8R+8cMcLu47mvynNMvzbivHy5IclHRJtaON78yvu+vu2urLU+4wVXL8jw6lUnz1NXZbp22fbtrfU9r8P8Awx1T9qjUZfDmnPNbeAbWdxqHiW2KG4g1W2IYWvkSkFlYOuXAI561+gEUYjiSIchFC/kMV8k/8E0ty/BLxIjlmZPF92u5jkti3g5J9a+uM4Ga9F4Onlq+p0fhi/vbtdv7l5Hj18XUx1T29Xd/gux49+0h+zfpP7RuleH9L1Xxfqegf8I/fy38MtjBHI0jvGEwd54xjIIr5d/a2/Zjn+HXgDwJq/gXRoruw8E2d5J4r8SlLe2vJ1JiEc9xghpmyWHG4j8a+9oNXs7nUrnS4mfz7VVaQFcLhumD3qa8s7LUbWWx1CzguraZdksM8SyRuvoysCCPYiujBZnOk4unK8Yt6fg/1+Zz1cP/ADKzZ+WXwi+Ax/aZ1iwsfD42eFLWJ7LxFr9mITPZXRiaSMeXIQZC5CgkAgbjzX6i6PpsejaRYaRFK0iWFrDaK7AAsscaoCQOASFzSaXoeiaFHJDomjafp0crB5Es7WOAOwGASEAycdzVwmtcfj546d5aJbIijRVJWQZo60ZozXAbh0ozRzQaAQYzQcUZpOtAgpwHrTaXJ6UDA0p6dabSnpQDFPNJSmkoBCUtKOlBPpQFxOlGe1GM0uKAuJiig8cUCgLhQe1L+NJn1oFcM0fhR+NKcYoAB0o6Gl6UhNAB7V5l+0R8KfCnxZ+G95p/iyO8ePQlm1yz+zXJhIuoLeUxliAdy8nK969NArzb9oL4jaR8OPhxf3erIX/tqOfR7ZBMkZa4mt5QgG77xJGAo5PataHP7WPs97kztyu5+cVjr3xLk+E/hjxP4iso9Y0PU5bhdOt9F015LuCVWbzGn2rgIcELya4jWWi1pboS+BfF6TTA5P8AZsq4P0xxX0n8APhV+1NoPwb0jVvDHxs0zwLZvDcLHoeqaFm7jKSvuVi6ZJZgWHswrWudS/aV8EySeOvGnxWt/Fmm6Wftd/o+naSsVzqCDgxxtsG1iSDn2Ne1LM80oxqKEadRqUre9JNq75V8DV7WW9r9TgdXLVUjGc3G6XS+ul3vtc+Hde0+DTNOuZodA1u1ljUnzLqCRY0P+0SPw+tfpF4W/wCCen7OGt+FtG1fULHxQbi+061updmuyKu+SFXbA28DLHivnf48ePtC8X/B/wARXttqcCXl6kU8mmyXSvc27mVWaKRQc715BGOxr9IfAXPgXw2R/wBAaw/9Jo68+Gd4vH4ZVqkHSkpONr9knfZdz1MXgKODqqnTnzppO/rfzZ8yeLf+Cen7OWh+FNb1jTrHxQtxYabd3UJfXXZfMjhd1yNvIyo4r83tB0+HU9OtZptA1u5llUHzLWCRo3P+yQPw471+3XxBIXwF4nJ5xomoH/yWkr84PgN4/wBD8I/B3w7eXGpQPe2KTTR6bHdKtxcOsrssSKTne3AAx3FE87xeAwzrQg6snJRtfunrs+wYTAUcZVcKk+RJN39LeaPINGaHRktFj8C+L3mhAGf7NlbJ57Y5rttS8Q/Em1+FHiXxD4fs49I0LT5YF1C21nTHju5pWZfLaDcuNgyA3I717dban+0z40kj8deDvitb+FNO1M/a7DR9Q0lZbnT4zwIpG2HcwwT+IrL+P3wp/aj8QfBzVtb8V/GvS/HNnHDbpJoul6Hi6kLyphQUQEFWIY+ymvQjmeaVlTjONOm3KN/ek2ldcy+BK9rre1+p5cauWOrKMJuVk+ltdbPfa59gfs8/Cfwn8Jfhxaab4RjvEi1wRa5eC5uTMTdT28W8qSBtXgYXtXpUsazRvE4O11Kn6EYrz34CfEPRviJ8PLG70ZhjR44NIuVEySFZ4reLep2/dIJwVPIr0XNeLiOZ1Je036nfTaUVY5u28KCO6ignYHTdPdZrBVc+asmct5hx8wznAroSTmlyKSuLD4Wnhk1TVr/0l6LZdkdFWtOs05/1/wAP18wpKWiugyCkpT7UCgVxKKUjFJQFwopcUHrQAlFL1NLigd7CUdutHeg0AKfSkPWlHWkOKAQUUlLigAoyaDSUAFFLSUCFopKWgAoyRR0pKBik5ooozjpQGwZxXkP7TfwWu/jd4EsdHsNabTrvQNVj1+AJa+e11JBFJsgA3LtLswAbnHoa9eoAq6VSVKanHdEzipRcWfn7d+I/2z7yCKCX9nvxs0KEyLC13EQjNycfL71QuZP2tr6B7e6/Zv8AGLxyDayNcx4YflX6IFVz90flQEX+6Pyr0Vmdtqcfx/zPKeS4V7r8X/mfnx8Kf2MvFHxV1G/8R/EXwnc/DmCC4aOfRr6y+0jWTKhY3BcSLt2MQMYOSK/QDSrCLSdLstKgx5dlbRWyYGBiNAo47cLVkADoMUtcuKxlTFNc+y2XY9CjQhQjyxKurafFq+k32k3GPKvbaa1fIyNsiFDkd+Gr4C+Kf7Gvib4T6lp3iP4c+D7n4jwXFwqQaPY2QthoxiQMLgOZG3b2BGMDBr9B6CAeoowuMqYRvk2e67hWoQrx5ZH53Qzfta2cKQWv7NvjBIkGFQXMeF/Srlt4h/bLtrWa1T9nrxqsEpEjwrdxAOy8jPHtX6CbFP8ACPypNi/3R+VdTzO+9OP4/wCZ56yXCrZfi/8AM8h/Zf8AgldfAzwFfaJf642pXWvarJr0++18hraSeKPdARubcUKkFuM+gr19jR7CkzXnVKkqs3OW7PUjFRSihKKKKgsKKKKBBS0lFABnNFAooAXNJRS0AJRmiloGA60p6UlBoBgOtKcUYxRigQDA70E8UdDSHNAxMUvFGTRnvQFgo9qTOaKBC0UUlAC5ooFHNAwzRSUtAJBRmjNFAbgopwpvSlzmgTAnFLkU00UBYdketGab+NHSgLDqQmkyaKB2FpPyoozQAGkpaKBBRxQSaSgApRSUuaAAmkoooHoKMUUlKKBB1peBSdKXr3oAT60UYFLjjHegYZ5opaKBCYo7c0vFNOaAWoYo60ZoxmgYUYoozQAlKOaO9FAARSUtFAWDFBxRn8RQaADrRj1oHFGaA3CigdaX8KAYlFFAoCwYoNBpKAQdaXGOaBRmgAoozxR1oBh7UHFFHXtQKwnNKB7UYozQMDSYzS0dKBWDHrRQTRQOwYzR0pR9KTk0BYSnA44xQP50YoAKCcijGOtJ1oAXOKM0mc0D60AGeOlB6ZzRRQAlKBR0pc0BcSilOO1HGODQFxKKOKXIoASkpc0YHrQFwNL9aSlzQITFGDS5oyKB3ExRj2ozS5oC4mDQBS5oJoAMHuaTFLxQcCgLiYowaWgYoC4mKXFBIo4oDUTGKBntS5xRnjigBMGilyOtAIoASilJFGaAEwaMYpcijIoATGKXFFGRQAYozmikNAATQBwaSlFAz//Z" alt="像素小幫手機器人" class="mascot-img" />
+      </div>
+    </section>
+
+    <!-- Conversation Area -->
+    <section id="conversation" class="conversation-section" aria-label="問答對話">
+      <div class="conv-header">
+        <div class="conv-header-left">
+          <h2 class="conv-title">問答對話</h2>
+          <span id="current-stage-badge" class="stage-pill">情境：先認識腦傷</span>
+        </div>
+        <button type="button" id="new-chat-btn" class="px-btn">↺ 新對話</button>
+      </div>
+      <div id="messages-list" class="messages-list" aria-live="polite"></div>
+    </section>
+
+    <!-- Ask Form & Stage Guidance -->
+    <section class="ask-section" aria-label="提問與情境引導">
+      <form id="ask-form" class="ask-box">
+        <label for="question" class="sr-only">輸入你的問題</label>
+        <textarea id="question" class="ask-textarea" rows="3" placeholder="今天想了解什麼？（例如：CT 正常為什麼還頭暈？PAC 收案條件是什麼？長照 1966 怎麼申請？）"></textarea>
+        <div class="ask-footer">
+          <span class="ask-source-note">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h12v12H2V2zm2 2v8h8V4H4zm1 2h6v1H5V6zm0 2h6v1H5V8z"/></svg>
+            依據創傷性腦傷衛教手冊 v1.0
+          </span>
+          <button type="submit" id="send-btn" class="px-btn px-btn-primary" disabled>送出 ▶</button>
+        </div>
+      </form>
+
+      <div class="guide-card">
+        <div class="guide-head">
+          <h2 id="guide-title" class="guide-title">不知道怎麼問？</h2>
+          <p id="guide-sub" class="guide-sub">選一個你關心的方向。</p>
+        </div>
+        <div id="stages" class="stage-tabs" role="tablist" aria-label="照護階段選擇"></div>
+        <div id="suggestions" class="suggestions-grid"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      衛教資訊供理解與準備就醫使用。個人診斷、用藥、活動安全、預後與收案資格請與醫療團隊或主管機關討論。
+    </footer>
+  </main>
+
+  <!-- Source & Handbook Modal -->
+  <div id="source-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="source-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h2 id="source-modal-title" class="modal-title">📖 手冊來源｜創傷性腦傷衛教手冊</h2>
+        <button type="button" class="px-btn modal-close" data-close-modal="source-modal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab is-active" data-modal-tab="overview">手冊概覽</button>
+        <button type="button" class="modal-tab" data-modal-tab="chapters">章節瀏覽 (40)</button>
+        <button type="button" class="modal-tab" data-modal-tab="sources">37 筆來源索引</button>
+      </div>
+      <div id="source-modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 119 Emergency Modal -->
+  <div id="emergency-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="emergency-modal-title">
+    <div class="modal-box">
+      <div class="modal-header is-danger">
+        <h2 id="emergency-modal-title" class="modal-title" style="color: var(--danger-dark);">⚠️ §4.1 成人頭部受傷後的急性警訊</h2>
+        <button type="button" class="px-btn modal-close" data-close-modal="emergency-modal" aria-label="關閉">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="alert-box">
+          <div class="alert-box-title">在臺灣出現以下任一項，請立即撥打 119 尋求緊急救護</div>
+          <p>只要出現<strong>其中一項</strong>就足以優先處理，不能等待一般門診觀察。若在其他國家或地區，請撥打當地緊急救護號碼。</p>
+        </div>
+        <div class="danger-grid">
+          <div class="danger-item">• 反覆嘔吐（即使還叫得醒）</div>
+          <div class="danger-item">• 難以喚醒或喪失意識</div>
+          <div class="danger-item">• 頭痛持續加重且不退</div>
+          <div class="danger-item">• 新出現手腳無力、麻木或協調問題</div>
+          <div class="danger-item">• 抽搐</div>
+          <div class="danger-item">• 口齒不清</div>
+          <div class="danger-item">• 瞳孔不等大</div>
+          <div class="danger-item">• 突然混亂、無法辨認熟悉的人或地點</div>
+          <div class="danger-item">• 出現明顯異常行為</div>
+        </div>
+        <p style="font-size:13.5px; color: var(--ink-muted); margin-top: 10px;">
+          註：本節整理以成人為主；兒童傷後評估與返校／運動安排請依兒童醫療建議（見 §1.3）。<br />
+          出處：來源 09｜美國 CDC、2025、Symptoms of Mild TBI and Concussion (Danger signs in adults)；來源 11｜內政部消防署、貳、運作模式（臺灣 119）。
+        </p>
+        <div style="margin-top: 14px; display: flex; justify-content: flex-end;">
+          <button type="button" id="ask-emergency-btn" class="px-btn px-btn-danger">在對話中詳看急性警訊說明 ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. Grounded Handbook Dataset (parsed verbatim from v1.0)
+    // =========================================================
+    const HANDBOOK = {"sections": [{"id": "§1.1", "chapter": "", "title": "什麼是創傷性腦傷", "startLine": 24, "endLine": 28, "paragraphs": ["創傷性腦傷（traumatic brain injury，TBI）是外在力量造成的腦部損傷，會影響腦功能。可能情境包括頭部撞擊、身體受力後頭部與腦快速移動，以及物體穿入造成的傷害。車禍、跌倒及運動碰撞是衛教中可以解釋的例子。臺北榮總衛教也介紹閉合性及貫穿性腦損傷。受傷後的變化可能表現在意識、活動、語言和認知等不同功能。〔來源 01「What it is」「How TBIs happen」；來源 10 第一節〕", "「撞到頭」描述的是受傷事件。要判斷是否有 TBI，醫療人員會先瞭解當時發生什麼、傷後有沒有意識或記憶改變、之後出現哪些症狀，再看檢查結果與醫療評估。可以向患者解釋為什麼同樣的撞擊情境會有不同的醫療判斷。自己的症狀和受傷過程值得說清楚。〔來源 02 公開摘要；來源 06 印刷頁 8–13〕"], "sourceIds": ["01", "02", "06", "10"]}, {"id": "§1.2", "chapter": "", "title": "腦震盪、輕度 TBI 與 CT 的關係", "startLine": 29, "endLine": 33, "paragraphs": ["ACRM 在 2023 年依研究證據和專家共識制定輕度 TBI 診斷準則。依公開摘要，在符合輕度 TBI 的臨床診斷前提下，神經影像正常或臨床上無需影像時，可以使用「腦震盪」一詞。重點是先成立臨床診斷，名稱的用法才適用。〔來源 02，Arch Phys Med Rehabil 104(8)，1343–1355，公開摘要 Results〕", "急診頭部電腦斷層（CT）可協助發現例如顱內出血的結構性傷害。影像正常仍可能有腦震盪，因為受傷經過、症狀與神經學檢查也會納入判斷。對「CT 正常怎麼還頭暈」的追問，可以先解釋 CT 想查什麼，再請患者把何時發作、活動影響以及症狀有無加重告訴醫師。適用於一般解釋，影像、診斷與是否需要複查依醫療團隊判斷。警訊見 §4.1。〔來源 02 公開摘要；來源 06 印刷頁 12–13；來源 09 Symptoms〕"], "sourceIds": ["02", "06", "09"]}, {"id": "§1.3", "chapter": "", "title": "哪些情境和族群需要特別留意", "startLine": 34, "endLine": 42, "paragraphs": ["跌倒、道路交通事故及部分運動碰撞屬於受傷暴露。CDC 的資料支持這些情境有可能發生 TBI。臺灣不同年代各情境的占比需要看臺灣資料，宜區分住院個案、醫院登錄病例和全人口估計。〔來源 01「How TBIs happen」；來源 10 第一節；臺灣資料見第 2 章〕", "高齡者跌倒後，早期的記憶、清醒程度或行為變化有時會與原有疾病重疊。家屬可描述傷前的認知和活動狀態、這次受傷後有何不同，以及撞擊的大概時間。若平常有使用抗凝血或抗血小板藥物，評估時應讓醫療人員知道藥名和用藥情形，這些藥物可能增加 TBI 後顱內出血風險。上述是受傷後的風險因素，能用於說明為何需要留意；出血與否及後續用藥由團隊判斷。〔來源 01「TBIs may be missed in older adults」〕", "兒童的腦還在發展。CDC 說明腦傷可能影響發展與參與學校或活動的能力。家長可留意學習、遊戲、課業耐力與日常行為相較受傷前的改變。復原、返校與運動安排要依兒童的評估和醫療建議。第 4 章的急性警訊整理以成人為主。〔來源 01「A TBI during childhood may affect brain development」；來源 07 兒童返校與運動連結；來源 09 Danger signs〕"], "sourceIds": ["01", "07", "09", "10"]}, {"id": "§2.1", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "四種常用統計及其分母", "startLine": 43, "endLine": 47, "paragraphs": ["發生率關心一段期間新增多少病例，需給地區、期間、人口分母以及新的病例怎麼定義。盛行率關心在該時間或期間已受影響的病例。住院率用符合特定住院定義的個案與人口計算；有些腦傷個案可能沒有住院。病例構成比例則是在一批收集到的個案中，某種原因占多少，例如交通事故占該時期登錄病例多少。回答「多少人」時，先判斷對方在問哪一種。〔來源 03 Methods、表 1；來源 36 Methods、§3.1；來源 37 公開摘要〕", "粗率使用觀察到的人口結構，年齡標準化率對人口年齡結構調整後才報告，適合在口徑相近的研究中比較。標準化率不能直接乘以當時的總人口推回表列病例數。GBD 是結合資料及模型的估計。95% 不確定區間用於呈現模型估計的範圍，引用時宜和點估計一起交代。〔來源 03 Methods、表 1；來源 04 Methods、圖 1〕"], "sourceIds": ["03", "04", "36", "37"]}, {"id": "§2.2", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "GBD 2016 臺灣資料", "startLine": 48, "endLine": 50, "paragraphs": ["GBD 2016 的臺灣、全齡、兩性合計 TBI 模型估計顯示，當年新發 70,088 例，當年盛行 205,719 例。年齡標準化發生率為每 10 萬人口 296 例（95% 不確定區間 267–328），年齡標準化盛行率為每 10 萬人口 708 例（679–737）。這裡的年份指資料年度 2016，論文見 2019 年刊載的《Lancet Neurology》。表 1 同時有脊髓損傷欄，回答 TBI 要用 TBI 欄。〔來源 03，Lancet Neurol 18(1)，56–87，Methods、表 1 臺灣列〕"], "sourceIds": ["03"]}, {"id": "§2.3", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "GBD 2019 臺灣資料", "startLine": 51, "endLine": 53, "paragraphs": ["Huang 等論文於 2024 年發表，圖 1 的資料年度為 2019。臺灣、全齡、兩性合計的 TBI 年齡標準化發生率估計是每 10 萬人口 193 例（95% 不確定區間 170–217）。2016 與 2019 來自不同 GBD 資料版本和模型，兩筆數字本身不足以判斷真實的年際升降。需要回答趨勢時，還需可比較的同一來源序列和方法。〔來源 04，Chin J Traumatol 27，311–322，期刊頁 316 圖 1；來源 03 表 1〕"], "sourceIds": ["03", "04"]}, {"id": "§2.4", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "臺北市與花蓮縣的歷史估計", "startLine": 54, "endLine": 56, "paragraphs": ["Chiu 等發表的城鄉研究報告，2001 年臺北市 TBI 發生率估計為每 10 萬人口 218 例，花蓮縣為 417 例。這是當年兩地的資料；地區差異可能需要進一步比較收案和人口條件，單靠兩筆數字不足以找出差異原因。當前各地區的發生率需要當期且口徑一致的資料。本手冊沒有可用於回答近年桃園 TBI 發生率的研究。〔來源 05，J Clin Neurosci 14(10)，930–935，公開摘要〕"], "sourceIds": ["05"]}, {"id": "§2.5", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "健保住院資料的頭部外傷", "startLine": 57, "endLine": 61, "paragraphs": ["Hsu 等以 2007–2008 年臺灣健保住院申報資料回溯分析。研究辨識出急性頭部外傷住院 99,391 例，報告全臺粗住院率為每 10 萬人口 215.3 例。在這些住院個案中，有 48,792 例被研究分為中重度頭部外傷。論文使用診斷碼映射的頭部簡明傷害量表（AIS）分類，頭部 AIS 大於 2 定義為中重度；此子組的粗住院率為每 10 萬人口 105.9 例。兩個率的收案條件不同。〔來源 36，IJERPH 15(11)，2457，Methods §2.1、Results §3.1、表 3〕", "研究的「頭部外傷」定義較廣且限住院，資料是歷史性申報。215.3 或 105.9 均不可拿來替代全臺所有 TBI 的發生率，或用來推算個人的風險。與臨床依意識狀態分類的 TBI 研究一起引用時，說清楚研究用的是頭部 AIS 的收案分類。〔來源 36，Methods §2.1、Results §3.1；來源 04 圖 1〕"], "sourceIds": ["04", "36"]}, {"id": "§2.6", "chapter": "第 2 章　臺灣流行病學及統計口徑", "title": "臺灣早期 TBI 登錄的受傷原因", "startLine": 62, "endLine": 66, "paragraphs": ["Chiu 等公開摘要報告，1988 年 7 月至 1994 年 6 月，臺灣 114 家醫院登錄 58,563 例 TBI。登錄病例中交通事故是最常見的成因，占 69.4%，其次為跌倒及遭攻擊。摘要所列的 64.5% 指交通事故相關 TBI 個案中的機車騎乘者占比，其分母是交通事故子組。兩個百分比都不能代表近期全臺人口的情況。〔來源 37，Neurol Res 19(3)，261–264，公開摘要〕"], "sourceIds": ["37"]}, {"id": "§3.1", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "從急診到長期生活的照護重點", "startLine": 67, "endLine": 69, "paragraphs": ["急性期先確認生命徵象、清醒程度和有無需要立即處理的傷害。病況穩定後，團隊開始評估活動、溝通、吞嚥、注意力及自理等功能，討論復健開始的時機。出院前後要安排去哪裡復健、家裡有哪些協助、接續回診，以及用什麼功能或生活目標追蹤進步。長期可能需要調整活動、工作和家庭角色。各階段可能重疊，安排要以病情和能力為準。〔來源 06 印刷頁 8–13、65–68；來源 31 PDF 第 1–2 頁；來源 13 Q.1.1–Q.1.2〕"], "sourceIds": ["06", "13", "31"]}, {"id": "§3.2", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "急診為什麼評估意識、瞳孔、呼吸與影像", "startLine": 70, "endLine": 74, "paragraphs": ["急性期的團隊會先維持呼吸和循環，以神經學檢查及反覆觀察了解意識、瞳孔反應及動作是否變化。CT 協助評估出血等顱內結構性傷害。其他處置會依當時顱內傷害、傷勢嚴重度及生命徵象決定，可能包括住院觀察、加護監測及由醫師評估是否手術。〔來源 06 Basic Assessment、Imaging、急性處置及 Surgical Management，印刷頁 8–13、20–28、33–35〕", "第一時間的外力傷害發生後，缺氧、灌流不足或顱內壓升高等因素可能讓神經傷害惡化。可以從這個原理說明為什麼穩定呼吸循環、監測或及時處理顱內問題很重要。家屬可提供受傷時間、撞擊情形、原有疾病及用藥，並詢問團隊當時正在觀察哪些變化。個人手術、檢查和監測的選擇由團隊依情況判斷。〔來源 06 印刷頁 8–13、20–28、33–35〕"], "sourceIds": ["06"]}, {"id": "§3.3", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "輕度 TBI 的活動恢復", "startLine": 75, "endLine": 79, "paragraphs": ["美國 CDC 衛教建議腦震盪或輕度 TBI 傷後初期短暫休息，多數情況約一至兩天，之後按能耐受的程度逐步恢復日常活動。若活動讓症狀更明顯，可降低強度或減少該活動，再與醫療人員討論節奏。可以問醫師是否需要返學、上班或其他活動的書面說明。這一節的時間範圍適用於一般輕度 TBI 衛教；中重度傷勢、合併傷害或個別出院指示需另依醫療團隊安排。〔來源 07「Steps to take to help your recovery」〕", "追蹤時可以說明能持續多久、哪種活動會使頭痛或頭暈加重，減量後是否緩解，用以討論是否先增加某一項可耐受活動。返回駕駛、碰撞性運動或有再次受傷風險的活動，要先確認醫療人員給的安全條件。若症狀持續、變重或影響日常，可聯絡原照護人員；急性警訊按 §4.1。〔來源 07「When to seek medical care」「Steps to take」「Help speed recovery」；來源 09 Danger signs〕"], "sourceIds": ["07", "09"]}, {"id": "§3.4", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "復健團隊怎麼分工", "startLine": 80, "endLine": 84, "paragraphs": ["以一項本人重視的生活任務起步，比只說「想變好」更容易讓團隊找出可評估的功能。物理治療可討論移位、步行和平衡；職能治療可討論穿衣、備餐、在家或社區完成日常任務；語言治療可討論溝通及吞嚥。心理或神經心理專業可協助理解認知、情緒與生活調適。復健醫療與原照護團隊可一起協調目標、轉銜與居家需求。專業分工會隨機構和個人的狀況調整。〔來源 06 Early Multidisciplinary Rehabilitation，印刷頁 65–68；來源 10 第三節；來源 13 Q.1.1–Q.1.2〕", "在家庭會議或門診時，可先講「我最想自己做的事」、「現在卡住的步驟」及「目前誰在幫忙」，請團隊判斷要看哪一類功能。例子是想自己搭車回診，可能同時牽涉步行平衡、行程記憶和辨認下車站，需要分別討論。這是將跨專業原則用於生活任務的課堂示例，分步做法見 §6.9。〔來源 06 印刷頁 65–68；來源 13 Q.1.1–Q.1.2；來源 25 J.5.4〕"], "sourceIds": ["06", "10", "13", "25"]}, {"id": "§3.5", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "住院、門診、居家復健與其他照護", "startLine": 85, "endLine": 89, "paragraphs": ["對出院時自理仍需部分協助的 TBI 患者，亞東衛教討論返家、門診或住院復健與長照場域。可把練習放進在家日常活動，並和團隊比較住院、門診以及居家安排。若卡在交通、出入動線、住家空間或照顧人力，可以說明最困難的一項，請復健團隊重新評估。也可問照管或社工在地有哪些協助。若考慮住宿式照護，可向機構確認提供的服務、復健和費用。〔來源 31，SH1139，PDF 第 1–2 頁；來源 22「提供哪些長照服務」〕", "療程長短會受傷勢、健康、復健方式及目標影響。門診難以配合時可回原復健科詢問。是否需要再住院、院所是否收案及療程長度，須由團隊與院方確認。向團隊詢問進度時，可以用「上次需要多少協助，這次能做到哪一步」的方式來談；這是實際回診的討論例子。〔來源 31 PDF 第 1–2 頁；來源 13 個別目標；來源 25 J.5.4〕"], "sourceIds": ["13", "22", "25", "31"]}, {"id": "§3.6", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "中重度 TBI 的功能研究與個人預後", "startLine": 90, "endLine": 94, "paragraphs": ["McCrea 等美國 TRACK-TBI 是多中心前瞻性研究，追蹤中重度 TBI 傷後一年。研究以延伸版格拉斯哥結局量表（GOSE，Glasgow Outcome Scale–Extended）評量功能，定義 GOSE 4–8 為研究中的較佳結局。12 個月時，重度組有資料者為 271 人，其中 142 人（52.4%）達該門檻；中度組有資料者為 72 人，其中 54 人（75%）達門檻。分母是各組有 12 個月結果的人。〔來源 08，JAMA Neurol 78(8)，982–992，摘要、Methods 的 Primary Outcome Measures、Results、圖 1〕", "GOSE 4–8 涵蓋從在家可獨立一段時間但外出仍可能需要協助，到恢復良好的不同情況。若家屬問 52.4% 是否代表完全恢復，應先解釋研究門檻及追蹤時點，再回到親友當前功能、生活任務、支援與治療評估。研究結果可以用來認識一個群體的可能歷程。個人何時能工作、獨居或搭車，須由團隊依任務和當下功能評估。〔來源 08，結局定義、Results；來源 13 Q.1.1–Q.1.2〕"], "sourceIds": ["08", "13"]}, {"id": "§3.7", "chapter": "第 3 章　病程、急性照護、復健與預後", "title": "出院前把照護安排交接清楚", "startLine": 95, "endLine": 101, "paragraphs": ["出院準備的目標，是讓後續場域能接住患者的醫療、日常功能與行為照護需求。中重度 TBI 的患者可能在急性醫療後仍需要較多醫療與護理支持，團隊可比較適當的住院、門診、居家或社區復健及照護資源。出院時，可以先確認家中能提供哪些協助、是否需要輔具、誰負責下一次追蹤及遇到問題時找哪個窗口。〔來源 06 印刷頁 65–68，Transition of Care Recommendations；來源 31 PDF 第 1–2 頁〕", "和團隊對話時可整理四件事。第一，哪幾個生活活動目前需要提示或陪同。第二，返家後有沒有動線、交通或照顧人力的限制。第三，門診、PAC、長照各由誰協助銜接。第四，下次要用哪個目標看改變，例如能自己穿衣的部分增加了哪些。這是一份課堂準備清單，個人安排應按院方計畫。資源和申請方式見第 6 章。〔來源 06 印刷頁 65–68；來源 31 PDF 第 1–2 頁；來源 22 申請流程；來源 13 Q.1.2〕"], "sourceIds": ["06", "13", "22", "31"]}, {"id": "§4.1", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "成人頭部受傷後的急性警訊", "startLine": 102, "endLine": 106, "paragraphs": ["成人頭部受傷後若出現下列任何一項，在臺灣請立即打 119 尋求緊急救護。反覆嘔吐、難以喚醒或喪失意識、頭痛持續加重且不退、新出現的手腳無力、麻木或協調問題、抽搐、口齒不清、瞳孔不等大、突然混亂、無法辨認熟悉的人或地點，或出現明顯異常行為。症狀中只要有一項就足以優先處理。〔來源 09「Danger signs in adults」；來源 11「貳、運作模式」，臺灣 119〕", "引用這一節時，先說行動，再用一兩句說明為何不能等待一般門診。例子是家屬說「他撞到頭後一直吐，但還叫得醒」，重點是反覆嘔吐本身就是警訊。對「頭痛」的提問可再區分一般傷後頭痛與持續加劇不退的頭痛。若在其他國家或地區，使用所在地的緊急號碼。〔來源 09 Danger signs；來源 11 臺灣緊急救護〕"], "sourceIds": ["09", "11"]}, {"id": "§4.2", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "傷後症狀的四個範圍", "startLine": 107, "endLine": 115, "paragraphs": ["輕度 TBI 或腦震盪後，CDC 的衛教將常見症狀分為身體、思考與記憶、情緒或社交、睡眠四個範圍。有些症狀立即出現，有些在幾小時或幾天後才明顯，個別症狀會隨病程改變。〔來源 09 Symptoms、Overview〕", "・身體：頭痛、頭暈、平衡較不穩、怕光或怕吵、疲倦或視覺不適。", "・思考與記憶：不易集中、覺得反應變慢、想事情不清楚、記住資訊有困難。", "・情緒或社交：容易煩躁、緊張、難過或覺得比平常更情緒化。", "・睡眠：睡得比平常多或少，或更難入睡。", "上述是輕度 TBI 衛教中的例子，並非每位患者都會出現。臺灣院方的 TBI 整體衛教也介紹，傷後可能在活動、語言或認知上失去原有能力。中重度患者的具體症狀、行動或吞嚥等功能應依病程和專業評估。〔來源 09 Symptoms；來源 10 第二至四節；來源 06 印刷頁 65–68〕"], "sourceIds": ["06", "09", "10"]}, {"id": "§4.3", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "身體症狀如何描述與追蹤", "startLine": 116, "endLine": 120, "paragraphs": ["可以按「何時開始、哪個活動引發、一次多久、和傷前相比差在哪、因此少做了什麼」整理。如果某項日常活動會引起不適，可向照護人員說明活動強度與時間、休息後有沒有緩解，及近來變化。這些資料可幫助團隊評估活動安排及是否需要進一步檢查。〔來源 07「Steps to take」；來源 09 Symptoms；來源 10 第二、四節〕", "課堂示例　「我看螢幕約十分鐘就開始頭暈，需要停下，最近無法完成一段作業。」這個例子用來示範描述方式。若是頭痛可另記發作與用藥情形，見 §4.4。若症狀明顯加重、出現新的功能變化，應向醫療團隊說明，符合 §4.1 的警訊時優先尋求緊急救護。〔來源 07「When to seek medical care」；來源 09 Danger signs；來源 29 §6.6〕"], "sourceIds": ["07", "09", "10", "29"]}, {"id": "§4.4", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "創傷後頭痛的型態、評估及回診紀錄", "startLine": 121, "endLine": 127, "paragraphs": ["成人輕度 TBI 或腦震盪後可能出現創傷後頭痛。臨床評估會把頭部受傷與頭痛出現的時間放在一起考量，並辨認目前症狀的型態。頭痛可以呈現類似偏頭痛或緊縮型頭痛的特徵；頸部來源、枕神經痛或藥物過度使用等也可能是醫療人員評估時要區分的情況。單靠怕光、痛的位置或主觀感覺不足以確認個人診斷。〔來源 29 章節開頭、§6.2；來源 09 Symptoms〕", "醫療人員會問受傷前是否原本有頭痛、這次何時出現、發作的部位與感覺、持續時間和伴隨症狀，並依情形評估神經、頸椎、肌肉骨骼或前庭相關表現。若要準備回診，可把頭痛和用藥寫成日誌，記下發作日期、頻率、一次多久、疼痛程度、可能加重的因素、每次使用的藥物及使用頻率，並說明有沒有影響工作、上課或睡眠。指引支持用這些資料和醫療人員共同釐清型態及用藥情形。〔來源 29 §6.2、§6.3、§6.6、附錄 6.4〕", "適用於成人腦震盪或輕度 TBI 相關頭痛衛教。若要問「我該吃什麼藥」或「要不要停藥」，手冊能協助整理需要帶給醫師的資訊，個人藥物選擇與用量由醫療人員確認。若頭部受傷後出現持續加重且不退的頭痛，按 §4.1 處理。〔來源 29 §6.6；來源 09 Danger signs〕"], "sourceIds": ["09", "29"]}, {"id": "§4.5", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "注意力、記憶與思考速度", "startLine": 128, "endLine": 132, "paragraphs": ["把日常困難拆開描述，有助於團隊釐清問題。注意力困難可能是旁邊有人說話就跟不上；思考速度的困難可能是要多一點時間才能理解或反應；記憶困難可能是當時有聽到，事後想不起約定；多步驟任務的困難可能是做到一半忘了接下來要做什麼。這些是課堂例子，患者的實際困難可能同時包含數種功能。走路等身體功能的進步，可和記憶、溝通或認知表現分別評估。〔來源 09 Thinking and Remembering；來源 10 第二節；來源 25 章節導言、J.5.3–J.5.4〕", "回診時選一項真實任務，比只說「記性變差」更清楚。可說明幾時開始、在什麼環境發生、原本能不能做、目前需要多少提示，以及對回診、家務或課業的影響。團隊可據此討論注意力或記憶的進一步評估，並考慮日曆、白板、筆記、手機提示或其他外部工具。工具選用見 §6.8。〔來源 10 第二、四節；來源 24 公開摘要；來源 25 J.5.3–J.5.4〕"], "sourceIds": ["09", "10", "24", "25"]}, {"id": "§4.6", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "易怒、焦慮、悲傷和行為改變", "startLine": 133, "endLine": 137, "paragraphs": ["腦傷後有人會較焦慮、容易生氣、煩躁、悲傷或失去原有活力。可請本人描述自己的感受，家人也可補充具體情境，例如變化何時開始、在什麼事件後出現、持續多久、和平常有何不同，以及如何影響睡眠、課業、工作或相處。這些資訊可帶到回診或心理評估。〔來源 09 Social or Emotional；來源 10 第二節「情緒或行為改變」〕", "UHN KITE 的成人 TBI 指引建議用合適工具定期篩檢情緒困擾，再配合有經驗的專業人員完整評估。篩檢可幫助發現需要處理的問題。是否合併憂鬱或焦慮疾病，以及個別需要何種支持或治療，要結合專業評估。剛受傷後突然混亂或出現明顯異常行為時，優先依 §4.1 判斷急性警訊。〔來源 12 R.4.1；來源 09 Danger signs；心理介入證據見 §5.4–§5.5〕"], "sourceIds": ["09", "10", "12"]}, {"id": "§4.7", "chapter": "第 4 章　身體、認知與情緒症狀", "title": "睡眠、疲倦與活動耐力", "startLine": 138, "endLine": 144, "paragraphs": ["輕度 TBI 衛教列出疲倦、感覺沒精神、比平常睡得多或少，或較難入睡等可能的變化。疲倦可表現在做一項事能維持的時間縮短，或需要更多休息；睡眠困難也可另外描述。建議向照護人員說明傷前的作息、白天做什麼容易累、睡眠有無中斷、休息後差多少，以及是否影響返校或復工。〔來源 09 Symptoms 的 Physical、Sleep；來源 07 Help speed recovery〕", "能和團隊討論的日常調整包括在可耐受範圍內排活動、需要時安排休息，以及在家維持有規律的日程。家人可觀察恢復節奏和日常參與，回診時提供具體例子。若剛撞頭就變得很難叫醒或清醒程度明顯改變，請依 §4.1 的急性警訊處理。〔來源 07 Steps to take；來源 14 家屬衛教；來源 09 Danger signs〕"], "sourceIds": ["07", "09", "14"]}, {"id": "§5.1", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "從重要的生活角色開始", "startLine": 145, "endLine": 149, "paragraphs": ["成年後遭遇 TBI 可能影響原來的家庭、工作與社區角色，也可能改變自主感、歸屬感與參與。有些人最在意先恢復生活自理，有些人希望接回學習、工作或與朋友出門。UHN KITE 的成人 TBI 指引支持及早把本人重視的角色納入個人化復健，並依目前能力安排可達成的生活目標。可討論休閒活動、因應技巧、社會支持、同儕支持與社區參與。〔來源 13 Psychosocial / Adaptation Issues，Q.1.1–Q.1.2〕", "若患者說「我怕拖累家人」或「我想自己來」，可以先了解他想保留哪一部分的自主，再商量在哪些步驟接受提示、陪同或其他協助。用一項能觀察到的活動討論，例如自己設定回診提醒、和家人確認路線。目標和支援方式應和本人、家人、復健團隊一起討論，復健計畫可隨功能與生活需求調整。〔來源 13 Q.1.1–Q.1.2；來源 14「Ways family members can help the injured person」；§6.9 有情境應用〕"], "sourceIds": ["13", "14"]}, {"id": "§5.2", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "家屬如何拿捏協助", "startLine": 150, "endLine": 154, "paragraphs": ["MSKTC 家屬衛教建議，出院前有機會可和治療師或護理人員學習照顧方法，討論哪些協助會剛好。返家後可一起建立可預期的作息、把常用物品放在易取的位置、安排休息，讓患者參與家庭活動和對話。支持可以從一項小而有意義的活動開始。照顧者也可以說明自己能配合的時間或需要的資源。〔來源 14，Understanding TBI Part 4，「Ways family members can help the injured person」〕", "與家人談分工時，可以同時確認患者願意做的部分、容易卡住的部分、家屬能否陪同，以及需要回頭找哪個專業。這是把個別目標與家庭支持用在任務上的例子。家屬若想找經驗交流、講座或照顧者支持，可參照 §6.7 的臺灣資源。〔來源 13 Q.1.1–Q.1.2；來源 14 家屬衛教；來源 23 協會服務〕"], "sourceIds": ["13", "14", "23"]}, {"id": "§5.3", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "返家後的作息、安全環境與陪伴", "startLine": 155, "endLine": 159, "paragraphs": ["亞東衛教適用於出院時日常自理仍需部分協助的 TBI 患者。家屬可和本人建立規律作息，把日常空間安排簡單、安全，減少不必要的噪音，並收妥尖銳或危險物品。可依患者能參與的程度陪他做原有生活活動，在他疲倦時和團隊討論調整。〔來源 31 PDF 第 1 頁；來源 14「Provide structure and normalcy to daily life」〕", "具體討論可以從一個場景開始。例子是「開電視時他很難聽懂我說話」，可詢問家人與治療師是否適合在比較安靜的時間練習；「家裡出入不方便」則可請團隊或輔具窗口了解動線和活動需求。哪些活動需要陪同、是否能自行完成、需要什麼設備，都應按照本人條件來評估。〔來源 31 PDF 第 1–2 頁；來源 22 居家無障礙環境；來源 35 輔具諮詢與專業評估〕"], "sourceIds": ["14", "22", "31", "35"]}, {"id": "§5.4", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "調整版認知行為治療的定位", "startLine": 160, "endLine": 164, "paragraphs": ["UHN KITE 的成人 TBI 指引 R.5.4 建議，成人 TBI 後出現憂鬱症狀時，可與熟悉 TBI 的專業人員討論為 TBI 調整的認知行為治療（CBT）。指引列有個別、團體、調整後的視訊及電話形式。實際內容和方式可由治療者依認知、溝通、日常能力和希望達成的目標規劃。情緒篩檢只是評估的一部分。〔來源 12 R.4.1、R.5.4〕", "可向專業人員描述困擾的具體表現及希望改善哪個生活場景，例如情緒低落讓自己很難出門上課，或與家人起爭執後很久無法恢復。可共同設定追蹤方式，例如情緒困擾出現的頻率或對一項活動的影響。上述是衛教討論例，適用治療及追蹤由本人與照護團隊決定。〔來源 12 R.4.1、R.5.4；來源 13 Q.1.1–Q.1.2〕"], "sourceIds": ["12", "13"]}, {"id": "§5.5", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "三項研究提供的證據與限制", "startLine": 165, "endLine": 173, "paragraphs": ["Ponsford 等（2016）的隨機試驗納入 75 名輕度至重度 TBI 且經訪談確認有焦慮及／或憂鬱者，分成兩種搭配不同前置介入的調整版 CBT，以及等候名單組。相較等候名單，調整版 CBT 組在基準後約 30 週的觀察期間，部分焦慮、憂鬱與心理社會功能測量有較大改善。加上動機式晤談的組別未比另一個調整版 CBT 組顯示較大改善。證據回答的是這個比較，等候名單與接受一般治療是不同對照。〔來源 15，Psychol Med 46(5)，1079–1090，公開摘要 Method、Results〕", "Fann 等（2015）的隨機試驗納入 100 名合併重鬱症的成人，腦傷屬複雜性輕度至重度。合併電話和面對面 CBT 與常規照護比較，在 16 週的兩項主要憂鬱指標（臨床評定 HAMD-17、患者自陳 SCL-20）均未達統計顯著。後續比較中，電話 CBT 組在患者自陳的 SCL-20 有較大改善。引用時先交代主要結果，再說後續比較。後續發現有助理解電話形式的可行性與可能效益。〔來源 16，J Neurotrauma 32(1)，45–57，摘要主要與後續結果〕", "Carrier 等（2026）整合成人中重度 TBI 的心理社會介入研究，納入 33 項研究，其中 22 項進入統合分析。CBT 的結果相對一致；焦慮、憂鬱及心理困擾等結果的 GRADE 證據確定性仍低。對患者可說「有研究支持可以和治療師討論，效果會因人與處境而異」。不能用此結果保證個人接受 CBT 後會改善多少，也不能把成人中重度 TBI 的整體研究結論套到所有年齡和傷勢。〔來源 17，Neuropsychol Rehabil，公開摘要及 GRADE〕", "綜合解讀時要對照研究族群、有無重鬱症、對照組、治療形式與追蹤指標。較早試驗和統合分析各有研究範圍。手冊用於回答「是否有研究、效果有多確定、值得和誰討論」，個人治療仍須經專業評估。〔來源 12 R.5.4；來源 15–17〕"], "sourceIds": ["12", "15", "16", "17"]}, {"id": "§5.6", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "公開經驗與復工討論", "startLine": 174, "endLine": 178, "paragraphs": ["MSKTC 公開故事介紹 Hannah Strom 從 TBI、住院復健，到後來在復健部門擔任復健助理。她談到以自身的經驗和其他復健患者建立連結、理解挫折和支持他們。此材料可用於理解有意義的活動、人際參與及工作的價值。只採影片頁的公開文字說明。〔來源 18「Life After a Disorder of Consciousness」，影片頁文字〕", "若患者關心能否工作，可先和團隊談「什麼工作角色對我最重要」、「我目前可以做哪部分」、「哪部分還需要提示、陪同或調整」，再結合實際工作任務和現在能力。故事只有一個人的歷程，對個人的復工時間或成功率沒有可套用的數字。〔來源 18 個人敘事；來源 13 Q.1.2〕"], "sourceIds": ["13", "18"]}, {"id": "§5.7", "chapter": "第 5 章　心理調適、家庭支持與心理介入證據", "title": "照顧者的壓力、分工與求助", "startLine": 179, "endLine": 185, "paragraphs": ["家屬往往也需要因應原有生活、照顧工作和家中角色的改變。MSKTC 家屬衛教建議照顧者安排自己的作息與休息、和家人討論責任分配、主動尋求所需協助或參加支持團體。可以把「我快撐不住了」化成一個具體需要，像是「每週回診時能否有人輪替」或「我需要知道哪些活動一定要陪」。〔來源 14，家屬的因應與 Problem-solving for caregivers〕", "遇到家庭照顧問題，可一起描述最困難的一件事，提出幾種可以實際試行的安排，討論各自負擔，再看哪一種能降低困難。這是照顧者問題解決的方法。若需要短暫有人接手，可依 §6.3 詢問喘息服務；若想找同類經驗，可依 §6.7 與照顧者協會聯絡。〔來源 14 Problem-solving for caregivers；來源 22 喘息；來源 23 照顧者服務〕"], "sourceIds": ["14", "22", "23"]}, {"id": "§6.1", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "臺灣急性後期整合照護（PAC）", "startLine": 186, "endLine": 194, "paragraphs": ["PAC 是急性醫療後接續整合照護的健保計畫。TBI 是腦傷診斷，健保文件中與這類照護相關的專案名稱是創傷性神經損傷急性後期整合照護（TNI-PAC）。它是一項需要評估及轉介的照護安排，宜在住院時先問原照護團隊、出院準備或個管窗口。〔來源 19 附件 1-3；來源 20 計畫頁；來源 26 印刷頁 139〕", "文件列出的收案要件包括年滿 18 歲、因創傷性神經損傷造成失能且發病在 60 天內、功能仍有中度障礙（巴氏量表 40–70 分）、醫療狀況穩定、在參與計畫的醫療機構住院，及團隊判斷有積極復健潛能。病況穩定與復健潛能由團隊綜合評估。診斷、年齡、天數與分數各只是整組條件的一部分。醫院要依計畫完整條款、排除條件及個案狀況判斷。〔來源 19，附件 1-3，印刷頁 20–21；來源 26，印刷頁 139〕", "給付文件列出住院、日間、居家等可能模式。所列 TNI-PAC 照護期間原則上為 3–6 週，符合規定且經申請展延者至多 12 週。這是 PAC 計畫的期間，和個人的全部復健時間各有不同。應和團隊確認是否收案、適用什麼模式、當期規定、名額、費用，以及結案後銜接門診、居家練習或其他照護的方式。〔來源 19，附件 1-3；來源 26，印刷頁 139「創傷性神經損傷」列〕", "要查詢院所時，可依健保署計畫頁提供的特約機構入口查詢，再確認對方承作的類別及是否接受轉介。單有一般復健門診不足以確認該院有 TNI-PAC 收案或名額。本手冊保留官方入口的網址供人工查證，個別院所狀態應請原照護團隊或健保署確認。〔來源 20「急性後期整合照護團隊特約醫事機構查詢」〕"], "sourceIds": ["19", "20", "26"]}, {"id": "§6.2", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "桃園復健門診的在地範例", "startLine": 195, "endLine": 199, "paragraphs": ["林口長庚紀念醫院院址位於桃園市龜山區復興街 5 號。院方的各科門診資料，把外傷性腦傷列入復健科看診範圍。可用院方門診掛號，或請原出院團隊協助轉介。就診時可說明最需要改善的生活功能，例如走路、移位、穿衣或外出。此處是一家有官方資料可核對的桃園復健門診範例。〔來源 21「復健科」列；來源 28 115 年 3、4 月門診表 PDF 第 1 頁院址；來源 06 印刷頁 65–68〕", "院方收費頁列健保日間門診掛號費 100 元、夜間及假日門診 150 元；健保部分負擔另計。上述是網站列示的掛號費項目。實際時段、可掛號醫師、復健治療、自費、部分負擔和是否有病床須向院方確認。PAC 資格和承作機構用 §6.1 的方法查詢。〔來源 27「收費標準」；來源 20 查詢入口〕"], "sourceIds": ["06", "20", "21", "27", "28"]}, {"id": "§6.3", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "長照 1966、返家支援與照管評估", "startLine": 200, "endLine": 206, "paragraphs": ["有長期生活自理或照顧困難時，可透過 1966、所在地照管中心、官方線上申請，或住院期間請出院準備銜接長照小組協助。通常會由照管專員評估長照需要等級及給付額度，再依需要安排服務。衛福部網頁列出的服務包括照顧及專業服務、就醫和復健交通接送、輔具與居家無障礙改善，以及讓主要照顧者休息的喘息服務。〔來源 22「申請流程」「提供哪些長照服務」〕", "自 2026 年 1 月 1 日起，衛福部網頁列入 PAC 收案對象作為長照服務對象之一。可在 PAC 或出院準備時請團隊協助銜接。實際能否提供某項服務仍取決於長照評估、服務核定與住處的供給。家裡已有聘僱外籍家庭看護工，仍可向照管中心詢問哪些服務可用；各服務內容及給付額度可能不同，依當期政策與評估確認。〔來源 22「長照服務對象」「家裡有申請外籍看護工可以申請長照嗎」；來源 19 附件 1-3〕", "向照管單位說明時，可準備居住地、主要功能困難、目前誰在協助、哪一段交通有問題、回診地點，以及需要輔具還是喘息服務。亞東的出院衛教也列有新北長照及輔具查詢入口。新北市民若需要返家輔具，可詢問新北市輔具資源中心的諮詢、專業評估、預約及短期使用方式。補助、借用及個別服務各有資格。其他縣市可問所在地窗口。〔來源 22 申請及服務項目；來源 31 PDF 第 1–2 頁；來源 35「服務須知」〕"], "sourceIds": ["19", "22", "31", "35"]}, {"id": "§6.4", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "健保重大傷病證明與健保部分負擔", "startLine": 207, "endLine": 211, "paragraphs": ["醫療社工衛教介紹，若懷疑符合健保重大傷病，可請院方或醫療團隊協助確認適用類別並準備文件。證明在有效期間內，與核定重大傷病有關的就醫可依規定免繳健保部分負擔。實際涵蓋的就醫與是否另有費用，請依核定類別和院方規定確認。〔來源 30「重大傷病」〕", "若依第十二類「重大創傷」申請，健保署所列創傷嚴重度分數（ISS）須達 16 分以上。首次申請時需附 ISS 計算說明，頭部外傷另需附頭部電腦斷層檢查報告。ISS 由醫療團隊評估，健保署依文件審查。可問主治團隊或社工「我可能適用哪一類、文件由誰準備、免部分負擔範圍是什麼」。〔來源 32「第十二類重大創傷」及首次申請檢附資料；來源 30「重大傷病」〕"], "sourceIds": ["30", "32"]}, {"id": "§6.5", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "身心障礙證明的功能鑑定", "startLine": 212, "endLine": 216, "paragraphs": ["TBI 後若仍有身體功能、日常活動或社會參與的限制，可請醫療社工協助了解身心障礙鑑定。鑑定會看實際功能與限制。以設籍臺中市為例，可先到市內區公所社會課詢問或申請，取得鑑定表後到指定的鑑定醫院評估，再依主管機關程序辦理。其他縣市可問戶籍所在地區公所或社會局。〔來源 30「身心障礙證明」；來源 33 臺中市區公所受理、醫院鑑定與流程附件〕", "可以準備目前自理、行動、溝通或工作上的具體困難，以及目前使用的協助。鑑定類別、程度及是否符合相關福利，由專業鑑定及主管機關程序決定。重大傷病是健保制度下的審查，身心障礙證明有自己的功能鑑定及社政流程。兩者目的、文件和應詢問窗口各有不同。〔來源 30「重大傷病」「身心障礙證明」；來源 32；來源 33〕"], "sourceIds": ["30", "32", "33"]}, {"id": "§6.6", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "巴氏量表與聘僱外籍家庭看護工", "startLine": 217, "endLine": 221, "paragraphs": ["巴氏量表（Barthel Index）衡量日常生活功能，例如進食、移位、個人衛生、上下樓梯及排泄控制。它可用在不同服務的功能評估，例如 TNI-PAC 或某些外籍家庭看護申請途徑。使用同一量表不代表兩項制度的門檻相同。〔來源 30「巴氏量表」；來源 19 附件 1-3；來源 34 Q1–Q2〕", "勞動部問答提供多種申請途徑。除巴氏量表評估外，也列有符合特定項目及程度的身心障礙證明，或連續使用指定類型長照服務達 6 個月的收據或服務紀錄等選項。指定類型包括符合規定的居家照顧、日間照顧或家庭托顧。若家屬已經有證明，可請醫療社工協助釐清，再向勞動部確認符合哪些途徑、需要什麼文件及後續程序。手冊採錄以上和 TBI 家庭較相關的途徑，個案的聘僱資格與是否核定依主管機關當期規定。〔來源 34，PDF 第 1 頁 Q1–Q2；來源 30 巴氏量表〕"], "sourceIds": ["19", "30", "34"]}, {"id": "§6.7", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "臺灣照顧者協會與同儕支持", "startLine": 222, "endLine": 226, "paragraphs": ["中華民國外傷性腦損傷照顧者關懷協會的網站列有家屬講座、工作坊、腦外傷家庭共學團和線上交流。公開資訊列出地址新北市汐止區和平街 40 號，電話（02）2697-1193。可向協會詢問是否有近期的活動、線上或實體參與方式、是否需報名及費用。〔來源 23「認識我們」「服務項目」及聯絡資訊〕", "同儕活動可作為家庭找經驗交流和社會支持的方向。臨床治療與個別評估仍各有專業窗口。家屬若有具體照顧困難，也可向照顧者團體問經驗，再和原復健團隊討論是否適合自己的情境。〔來源 13 Q.1.1；來源 14 家屬衛教；來源 23 協會服務〕"], "sourceIds": ["13", "14", "23"]}, {"id": "§6.8", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "記憶輔助的選用、練習與觀察", "startLine": 227, "endLine": 231, "paragraphs": ["INCOG 2.0 的摘要將外部補償策略列為嚴重記憶困難時優先考慮的方式，並指出可用電子提醒或在任務不同步驟給提示的工具。UHN KITE J.5.3 除智慧型手機也列出筆記本、白板等外部輔助。可與治療師和家屬一起學習設定、查看及回應。選擇時評估記憶障礙程度、傷前使用習慣、執行或認知能力、身體情況、費用、能否隨身帶著及工具可靠度。〔來源 24，INCOG 2.0 公開摘要 Introduction、Results；來源 25 J.5.3〕", "課堂應用可先挑一個目標，如記得下一次復健日期及出門時間。先共同設定一項提醒，接著追蹤是否看到提醒、看到後有沒有採取行動或完成任務、需要幾次別人提示。若提醒沒有幫助，可向團隊說明問題發生在沒有察覺通知、看到了卻不知道下一步、操作太複雜，或設備沒有隨身。可以比較簡化通知、使用紙本行事曆或白板等方式。上述紀錄是課堂應用，適合性依實際日常表現判斷。〔來源 24 公開摘要；來源 25 J.5.3–J.5.4〕"], "sourceIds": ["24", "25"]}, {"id": "§6.9", "chapter": "第 6 章　臺灣醫療、社福、記憶輔具與交通復健", "title": "回診交通與復健目標的課堂應用", "startLine": 232, "endLine": 238, "paragraphs": ["以成人中度 TBI、出院或門診復健期間、有記憶或外出困難的人為例，可把「想自己搭車回診」寫成可討論的生活目標。把路線拆開，例如記住出門時間、走到站牌、找到正確方向、辨認下車站和到達醫院。先跟復健團隊說明目前在哪一步需要提示。J.5.4 支持把多步驟任務拆成較小部分、安排有意義的目標和足夠練習；搭車的具體分步與紀錄是本手冊的課堂應用。〔來源 25 J.5.4；來源 13 Q.1.1–Q.1.2〕", "職能治療可從搭車這項日常任務討論功能限制，若還有走路、移位、平衡或上下車的困難，可請物理治療師一起評估。用同一方式紀錄每個步驟是需要口頭提示、需要陪同或能自行完成。目標示例是「在陪同下練習辨認回診路線的下車站」。若忘記時間，可討論手機或紙本輔助，見 §6.8。〔來源 06 印刷頁 65–68；來源 24 公開摘要；來源 25 J.5.3–J.5.4〕", "能否獨自搭車要由復健團隊依路線複雜度、步行及平衡、注意力與記憶、當天環境和可取得的協助綜合評估。手冊沒有可判定「練幾次就能自己出門」的標準。若問題是需有人陪同或固定接送，可依 §6.3 詢問長照運輸或其他在地服務，待資格核定。若是在問是否能駕車或騎車，應向團隊另外確認那項活動所需的評估與安全條件。〔來源 06 復健與轉銜；來源 07 活動恢復；來源 22 交通接送；來源 25 J.5.4〕"], "sourceIds": ["06", "07", "13", "22", "24", "25"]}, {"id": "附錄 A", "chapter": "附錄　容易混淆的術語與資料缺口", "title": "容易混淆的術語與資料缺口", "startLine": 239, "endLine": 246, "paragraphs": ["・TBI、頭部外傷、腦震盪的用法見 §1.1–§1.2。引用研究時保留該研究的收案名稱。", "・CT 為電腦斷層，協助看顱內結構。頭部 AIS 是簡明傷害量表的頭部評分；ISS 為創傷嚴重度分數，可出現在臺灣重大創傷申請。來源 08 的 GOSE 則用來評估傷後功能結局。這些數值各有用途。〔來源 06 印刷頁 8–13；來源 36 §2.1；來源 32；來源 08 Methods〕", "・TNI-PAC、1966 長照、重大傷病、身心障礙證明和聘僱外籍家庭看護工是不同制度。可先按患者的目的選節：想接續積極復健見 §6.1，想問返家照顧及接送見 §6.3，想問重大傷病與部分負擔見 §6.4，功能鑑定見 §6.5，聘僱看護見 §6.6。", "・手冊內的臺灣研究沒有核實的近年桃園 TBI 發生率，也沒有適用於全體患者的當代各成因比例。可提供已收錄的歷史數字並附原時段與分母。", "・手冊提供一般復健原則與課堂應用，可解釋該談什麼、找誰評估。對「哪天能獨自搭車」「多久可回到工作」「我能否住進某院」，仍缺本人功能評估、任務條件、院方收案狀態或其他關鍵資訊。", "・費用、名額、服務地區和政策可能調整。本手冊紀錄的日期、機構和官方出處可用於回查；實際申請結果以相應單位為準。"], "sourceIds": ["06", "08", "32", "36"]}], "sources": [{"id": "01", "authorYear": "美國 CDC（2025）", "title": "Facts About TBI", "type": "國外公衛衛教", "location": "What it is、How TBIs happen、Populations。", "urls": [{"label": "原始網址", "url": "https://www.cdc.gov/traumatic-brain-injury/data-research/facts-stats/"}]}, {"id": "02", "authorYear": "Silverberg 等（2023）", "title": "美國復健醫學會 ACRM 輕度 TBI 診斷準則", "type": "研究或指引，依公開摘要", "location": "Archives of Physical Medicine and Rehabilitation 104(8)，1343–1355，公開摘要 Design、Results，期刊頁 1343。", "urls": [{"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/37211140/"}]}, {"id": "03", "authorYear": "GBD 2016 TBI 與 SCI 研究小組（2019 刊載）", "title": "臺灣 TBI 發生與盛行", "type": "疾病負擔模型研究，方法與原文表格", "location": "The Lancet Neurology 18(1)，56–87，Methods、表 1 的臺灣列與 TBI 欄。表內另有脊髓損傷資料，本節採 TBI 欄。", "urls": [{"label": "核對版本", "url": "https://researchmgt.monash.edu/ws/portalfiles/portal/271687889/258194215_oa.pdf#page=7"}, {"label": "原始網址", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6291456/"}]}, {"id": "04", "authorYear": "Huang 等（2024）", "title": "GBD 2019 TBI 負擔分析", "type": "疾病負擔模型研究，方法與原文圖表", "location": "Chinese Journal of Traumatology 27，311–322，方法及圖 1 臺灣列，期刊頁 316。", "urls": [{"label": "核對版本", "url": "https://rcastoragev2.blob.core.windows.net/1ec6290d809bbb424016d1cd4c9dc7b4/main.PMC11624307.pdf#page=6"}, {"label": "原始網址", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11624307/pdf/"}]}, {"id": "05", "authorYear": "Chiu 等（2007）", "title": "臺灣城鄉 TBI 流行病學", "type": "研究或指引，依公開摘要", "location": "Journal of Clinical Neuroscience 14(10)，930–935，期刊頁 930，公開摘要。", "urls": [{"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/17646104/"}]}, {"id": "06", "authorYear": "美國外科醫學會 ACS（2024）", "title": "TBI 最佳實務指引", "type": "急性照護與復健指引", "location": "印刷頁 8–13、20–28、33–35 的急診評估、影像和急性處置。印刷頁 65–68 的 Early Multidisciplinary Rehabilitation。 印刷頁 67，Transition of Care Recommendations。", "urls": [{"label": "原始網址", "url": "https://www.facs.org/media/vgfgjpfk/best-practices-guidelines-traumatic-brain-injury.pdf"}]}, {"id": "07", "authorYear": "美國 CDC（2025）", "title": "輕度 TBI 或腦震盪後的活動恢復", "type": "國外公衛衛教", "location": "What to Do After a Mild TBI or Concussion，When to seek medical care、Steps to take to help your recovery、Help speed recovery。", "urls": [{"label": "原始網址", "url": "https://www.cdc.gov/traumatic-brain-injury/response/index.html"}]}, {"id": "08", "authorYear": "McCrea 等（2021）", "title": "TRACK-TBI 中重度 TBI 的一年功能結局", "type": "前瞻性臨床世代研究，公開全文", "location": "JAMA Neurology 78(8)，982–992，摘要、Methods 的 Primary Outcome Measures、Results 及圖 1。", "urls": [{"label": "原始網址", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8261688/"}]}, {"id": "09", "authorYear": "美國 CDC（2025）", "title": "輕度 TBI 或腦震盪的常見症狀及警訊", "type": "國外公衛衛教", "location": "Symptoms of Mild TBI and Concussion，Symptoms、Thinking and Remembering、Social or Emotional、Danger signs in adults。", "urls": [{"label": "原始網址", "url": "https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/"}]}, {"id": "10", "authorYear": "臺北榮總護理部", "title": "創傷性腦損傷之照護", "type": "臺灣院方衛教", "location": "院方衛教的定義與症狀兩節。", "urls": [{"label": "原始網址", "url": "https://ihealth.vghtpe.gov.tw/media/1176"}]}, {"id": "11", "authorYear": "內政部消防署", "title": "救災救護指揮中心", "type": "臺灣消防機關資訊", "location": "貳、運作模式。", "urls": [{"label": "原始網址", "url": "https://www.nfa.gov.tw/pro/index.php?act=article&article_id=1263&code=print&ids=136"}]}, {"id": "12", "authorYear": "UHN KITE（2023 更新）", "title": "成人 TBI 情緒與憂鬱指引", "type": "加拿大成人腦傷復健指引", "location": "Management of Mental Health，R.4.1、R.5.4。", "urls": [{"label": "原始網址", "url": "https://kite-uhn.com/brain-injury/en/guidelines/management-of-mood-and-depression"}]}, {"id": "13", "authorYear": "UHN KITE（2023 更新）", "title": "成人 TBI 的心理社會調適", "type": "加拿大成人腦傷復健指引", "location": "Psychosocial / Adaptation Issues，Q.1.1–Q.1.2。", "urls": [{"label": "原始網址", "url": "https://kite-uhn.com/brain-injury/en/guidelines/psychosocial-adaptation-issues"}]}, {"id": "14", "authorYear": "MSKTC（版權 2018）", "title": "TBI 對家人的影響與家屬支持", "type": "家屬與照顧者衛教", "location": "Understanding TBI, Part 4，Ways family members can help the injured person。 Problem-solving for caregivers 及網頁中家屬因應的段落。", "urls": [{"label": "原始網址", "url": "https://msktc.org/tbi/factsheets/understanding-tbi-part-4-impact-recent-tbi-family-members-and-what-they-can-do-help"}]}, {"id": "15", "authorYear": "Ponsford 等（2016）", "title": "調整版 CBT 隨機試驗", "type": "研究或指引，依公開摘要", "location": "Psychological Medicine 46(5)，1079–1090，公開摘要 Method、Results。", "urls": [{"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/26708017/"}]}, {"id": "16", "authorYear": "Fann 等（2015）", "title": "TBI 合併重鬱症的 CBT 隨機試驗", "type": "研究或指引，依公開摘要", "location": "Journal of Neurotrauma 32(1)，45–57，摘要的主要結果與後續比較。", "urls": [{"label": "核對版本", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4273196/"}, {"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/25072405/"}]}, {"id": "17", "authorYear": "Carrier 等（2026）", "title": "成人中重度 TBI 心理社會介入的系統性回顧", "type": "研究或指引，依公開摘要", "location": "Neuropsychological Rehabilitation，公開摘要的研究範圍、結果與 GRADE。", "urls": [{"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/42059414/"}]}, {"id": "18", "authorYear": "MSKTC（頁面版權 2026）", "title": "Life After a Disorder of Consciousness", "type": "個人故事，僅用公開頁面文字", "location": "影片頁面的文字介紹。頁面版權年份僅用來辨識版本。", "urls": [{"label": "原始網址", "url": "https://msktc.org/tbi/videos/life-after-disorder-consciousness"}]}, {"id": "19", "authorYear": "中央健康保險署", "title": "全民健康保險急性後期整合照護計畫", "type": "臺灣健保計畫文件", "location": "109 年修正版，附件 1-3 創傷性神經損傷（TNI-PAC），印刷頁 20–21，「收案對象」及排除條件。", "urls": [{"label": "核對版本", "url": "https://www.nhi.gov.tw/ch/dl-63796-28bf67a90b3b4880b3c86561c7ef7fbc-1.pdf#page=20"}, {"label": "原始網址", "url": "https://www.nhi.gov.tw/ch/dl-25986-5bc48f586b6647dfaecf90dce1b6e560-1.pdf"}]}, {"id": "20", "authorYear": "中央健康保險署", "title": "急性後期整合照護計畫網頁與院所查詢", "type": "臺灣健保機構查詢入口", "location": "急性後期整合照護團隊特約醫事機構查詢連結。", "urls": [{"label": "查詢入口", "url": "https://info.nhi.gov.tw/INAE1000/INAE1070S01"}, {"label": "原始網址", "url": "https://www.nhi.gov.tw/ch/cp-5499-734a5-2898-1.html"}]}, {"id": "21", "authorYear": "長庚醫療財團法人", "title": "林口長庚各科門診看診病症", "type": "臺灣院方公告，門診範圍", "location": "林口長庚院區的「復健科」列。", "urls": [{"label": "原始網址", "url": "https://register.cgmh.org.tw/Reference/3"}]}, {"id": "22", "authorYear": "衛生福利部長照專區", "title": "申請長照服務", "type": "臺灣長照主管機關資訊", "location": "長照服務對象、申請流程、提供的服務，含自 2026 年起新增對象的說明。 「家裡有申請外籍看護工可以申請長照嗎」。", "urls": [{"label": "原始網址", "url": "https://1966.gov.tw/ltc/cp-6533-70777-207.html"}]}, {"id": "23", "authorYear": "中華民國外傷性腦損傷照顧者關懷協會", "title": "認識我們", "type": "臺灣民間機構自述與聯絡資訊", "location": "協會使命、服務項目和公開聯絡資訊。", "urls": [{"label": "原始網址", "url": "https://cougar.eoffering.org.tw/contents/text?id=3"}]}, {"id": "24", "authorYear": "Velikonja 等（2023）", "title": "INCOG 2.0 記憶復健指引", "type": "研究或指引，依公開摘要", "location": "Journal of Head Trauma Rehabilitation 38(1)，83–102，期刊頁 83，公開摘要的 Introduction、Results。", "urls": [{"label": "原始網址", "url": "https://pubmed.ncbi.nlm.nih.gov/36594861/"}]}, {"id": "25", "authorYear": "UHN KITE（2023 更新）", "title": "成人 TBI 認知與記憶復健", "type": "加拿大成人腦傷復健指引", "location": "Cognitive Functions Assessment and Rehabilitation，J.5.3、J.5.4。 認知章導言，以及記憶輔助 J.5.3、訓練策略 J.5.4。", "urls": [{"label": "原始網址", "url": "https://kite-uhn.com/brain-injury/en/guidelines/cognitive-functions-assessment"}]}, {"id": "26", "authorYear": "中央健康保險署", "title": "全民健康保險醫療服務給付項目", "type": "臺灣健保支付文件", "location": "印刷頁 139，PAC 表「創傷性神經損傷」列。", "urls": [{"label": "核對版本", "url": "https://www.nhi.gov.tw/ch/dl-79436-be9780a447764088bc34a245f63d7833-1.pdf#page=155"}, {"label": "原始網址", "url": "https://www.nhi.gov.tw/ch/dl-79436-be9780a447764088bc34a245f63d7833-1.pdf"}]}, {"id": "27", "authorYear": "林口長庚紀念醫院", "title": "掛號說明與收費標準", "type": "臺灣院方公告，掛號費", "location": "收費標準、健保門診掛號費。", "urls": [{"label": "原始網址", "url": "https://register.cgmh.org.tw/Info/3"}]}, {"id": "28", "authorYear": "林口長庚紀念醫院（2026）", "title": "115 年 3、4 月門診表", "type": "臺灣院方門診表，只擷取院址", "location": "PDF 第 1 頁，院址。", "urls": [{"label": "原始網址", "url": "https://register.cgmh.org.tw/OpTimeSheet/260309003W_upload.pdf"}]}, {"id": "29", "authorYear": "Living Concussion Guidelines（相關條款 2022 更新）", "title": "創傷後頭痛", "type": "成人腦震盪臨床指引", "location": "Post-Traumatic Headache，章節開頭、§6.2 病史及頭痛型態、§6.3 臨床評估。 §6.6 頭痛及用藥日誌，附錄 6.4 頭痛紀錄表。", "urls": [{"label": "原始網址", "url": "https://concussionsontario.org/concussion/guideline-section/post-traumatic-headache"}]}, {"id": "30", "authorYear": "中國醫藥大學附設醫院醫療社工組（2025）", "title": "頭部外傷病人的社會福利資源", "type": "臺灣院方社福衛教", "location": "重大傷病、身心障礙證明、巴氏量表，衛教編號 HE-20181。", "urls": [{"label": "原始網址", "url": "https://www.cmuh.cmu.edu.tw/HealthEdus/Detail?no=9120"}]}, {"id": "31", "authorYear": "亞東紀念醫院復健科（2024）", "title": "創傷性腦損傷病人出院後之復健照護", "type": "臺灣院方出院復健衛教", "location": "SH1139，PDF 第 1–2 頁，家屬協助、療程長短、復健場域、長照與輔具。", "urls": [{"label": "原始網址", "url": "https://www.femh.org.tw/qpl/pfiles/%E4%BA%9E%E6%9D%B1%E9%86%AB%E9%99%A2%E5%87%BA%E7%89%88%E5%93%81%20SH1139.pdf#page=1"}]}, {"id": "32", "authorYear": "中央健康保險署", "title": "全民健康保險重大傷病範圍", "type": "臺灣健保重大傷病申請文件", "location": "第十二類「重大創傷」與申請檢附資料。", "urls": [{"label": "原始網址", "url": "https://www.nhi.gov.tw/ch/dl-30072-48512f09ba1049978e6a25c409d02000-1.pdf#page=4"}]}, {"id": "33", "authorYear": "臺中市政府社會局（2026 更新）", "title": "請領身心障礙證明", "type": "地方主管機關流程與公開流程圖", "location": "區公所受理、申領鑑定表、醫院鑑定與流程附件。", "urls": [{"label": "原始網址", "url": "https://www.society.taichung.gov.tw/2706411/post"}]}, {"id": "34", "authorYear": "勞動部", "title": "辦理外籍家庭看護國內聘僱相關問答", "type": "臺灣勞動主管機關問答", "location": "PDF 第 1 頁，Q1–Q2。", "urls": [{"label": "原始網址", "url": "https://www.mol.gov.tw/media/5uxhqrcj/%E8%BE%A6%E7%90%86%E5%A4%96%E7%B1%8D%E5%AE%B6%E5%BA%AD%E7%9C%8B%E8%AD%B7%E5%9C%8B%E5%85%A7%E8%81%98%E5%83%B1%E7%9B%B8%E9%97%9C%E5%95%8F%E7%AD%94.pdf?mediaDL=true#page=1"}]}, {"id": "35", "authorYear": "新北市輔具資源中心", "title": "服務須知", "type": "地方輔具服務機構資訊", "location": "服務對象、提供服務、評估與預約說明。", "urls": [{"label": "原始網址", "url": "https://atrc.aihsin.ntpc.gov.tw/Notice/1"}]}, {"id": "36", "authorYear": "Hsu 等（2018）", "title": "臺灣急性頭部外傷住院研究", "type": "臺灣健保住院申報回溯研究，公開全文", "location": "International Journal of Environmental Research and Public Health 15(11)，2457，方法第 2 節、結果第 3.1 節及表 3。", "urls": [{"label": "原始網址", "url": "https://www.mdpi.com/1660-4601/15/11/2457"}]}, {"id": "37", "authorYear": "Chiu 等（1997）", "title": "臺灣早期 TBI 登錄", "type": "研究或指引，依公開摘要", "location": "Neurological Research 19(3)，261–264，公開摘要。核對北醫研究成果頁及 PubMed。", "urls": [{"label": "論文 DOI", "url": "https://doi.org/10.1080/01616412.1997.11740811"}, {"label": "公開摘要", "url": "https://pubmed.ncbi.nlm.nih.gov/9192378/"}, {"label": "原始網址", "url": "https://hub.tmu.edu.tw/en/publications/traumatic-brain-injury-registry-in-taiwan/"}]}]};
+    const SECTION_MAP = Object.fromEntries(HANDBOOK.sections.map(s => [s.id, s]));
+    const SOURCE_MAP = Object.fromEntries(HANDBOOK.sources.map(s => [s.id, s]));
+
+    // =========================================================
+    // 2. Stage Definitions & Suggested Questions
+    // =========================================================
+    const STAGES = [
+      {
+        id: 'intro',
+        label: '先認識腦傷',
+        icon: '📘',
+        questions: [
+          '什麼是創傷性腦傷（TBI）？',
+          '腦震盪和輕度腦傷有什麼關係？',
+          'CT 正常，為什麼還會頭暈？'
+        ]
+      },
+      {
+        id: 'acute',
+        label: '剛受傷',
+        icon: '🚨',
+        questions: [
+          '撞到頭之後，哪些情況要立刻求救？',
+          '急診為什麼要檢查意識和瞳孔？',
+          '輕度腦傷後，可以怎麼恢復活動？'
+        ]
+      },
+      {
+        id: 'rehab',
+        label: '復健中',
+        icon: '🧩',
+        questions: [
+          '腦傷後記性變差，可以怎麼練習或找輔助？',
+          '復健團隊有哪些人，可以各自幫忙什麼？',
+          '什麼是急性後期整合照護（PAC）？'
+        ]
+      },
+      {
+        id: 'home',
+        label: '返家照護',
+        icon: '🏠',
+        questions: [
+          '返家後，有哪些照顧服務可以申請？',
+          '可以自己搭公車回診嗎？',
+          '照顧者想找人分擔，可以問哪些資源？'
+        ]
+      }
+    ];
+
+    // =========================================================
+    // 3. Curated High-Precision Answers (100% Handbook Grounded)
+    // =========================================================
+    const CURATED_RULES = [
+      {
+        match: q => /什麼是創傷性腦傷|創傷性腦傷.*定義|什麼是\s*tbi/i.test(q),
+        stage: '先認識腦傷',
+        sections: ['§1.1'],
+        paragraphs: [
+          '創傷性腦傷（traumatic brain injury，TBI）是指外在力量造成的腦部損傷，進而影響腦部功能。常見情境包括頭部撞擊、身體受力後頭部與腦快速移動，以及物體穿入造成的傷害（如車禍、跌倒、運動碰撞），臺北榮總衛教也區分為閉合性與貫穿性腦損傷。',
+          '受傷後的影響可能表現在意識、活動、語言和認知等不同功能。要注意「撞到頭」只是描述事件經過；醫療人員判斷是否有 TBI，會綜合當時發生經過、傷後有無意識或記憶改變、後續症狀，以及檢查結果來評估，因此相似撞擊情境下，每個人的醫療判斷可能不同。'
+        ],
+        followups: ['腦震盪和輕度腦傷有什麼關係？', '哪些族群（高齡或兒童）需要特別留意？', '撞到頭之後，哪些情況要立刻求救？']
+      },
+      {
+        match: q => /腦震盪.*輕度|輕度.*腦震盪|acrm/i.test(q),
+        stage: '先認識腦傷',
+        sections: ['§1.2'],
+        paragraphs: [
+          '依美國復健醫學會（ACRM）2023 年制定的輕度 TBI 診斷準則公開摘要：在「符合輕度 TBI 臨床診斷」的前提下，若神經影像檢查正常，或臨床上不需要影像檢查時，可以使用「腦震盪」一詞。',
+          '關鍵在於必須先成立輕度 TBI 的臨床診斷，腦震盪這個名稱才適用。個人是否符合診斷與是否需要影像檢查，仍須由醫療團隊依受傷經過、症狀與神經學檢查綜合判斷。'
+        ],
+        followups: ['CT 正常，為什麼還會頭暈？', '輕度腦傷後，可以怎麼恢復活動？', '腦傷後常見症狀有哪些？']
+      },
+      {
+        match: q => /ct\s*正常|電腦斷層.*正常|頭暈.*ct/i.test(q),
+        stage: '先認識腦傷',
+        sections: ['§1.2', '§4.2', '§4.3'],
+        paragraphs: [
+          '急診頭部電腦斷層（CT）的主要用途，是協助排除或發現像顱內出血這類「結構性傷害」。影像正常仍可能有腦震盪或輕度 TBI，因為診斷還會把受傷經過、神經學檢查與實際症狀納入判斷，所以 CT 正常後依然可能出現頭暈、頭痛、怕光或疲倦。',
+          '建議把頭暈何時開始、哪項活動引發（例如看螢幕多久）、持續時間、休息後有無緩解，以及症狀有沒有加重記錄下來，帶去和醫師討論。若出現 §4.1 的急性警訊（如反覆嘔吐、頭痛持續加重不退、難以喚醒等），請立即撥打 119。'
+        ],
+        followups: ['撞到頭之後，哪些情況要立刻求救？', '創傷後頭痛要怎麼記錄帶去回診？', '輕度腦傷後，可以怎麼恢復活動？']
+      },
+      {
+        match: q => /立刻求救|什麼情況.*119|急性警訊|危險徵兆|一直吐|反覆嘔吐|叫不醒|瞳孔不等大|抽搐|口齒不清/i.test(q),
+        stage: '剛受傷',
+        emergency: true,
+        sections: ['§4.1'],
+        paragraphs: [
+          '成人頭部受傷後，只要出現下列「任何一項」，在臺灣請立即撥打 119 尋求緊急救護，不要等待一般門診：反覆嘔吐（即使人還叫得醒）、難以喚醒或喪失意識、頭痛持續加重且不退、新出現的手腳無力／麻木／協調問題、抽搐、口齒不清、瞳孔不等大、突然混亂或無法辨認熟悉的人與地點，或出現明顯異常行為。',
+          '這些警訊代表可能需要立即評估與緊急處置。以上整理以成人為主；兒童傷後評估與觀察重點請參考 §1.3 並依兒科／急診專業建議。'
+        ],
+        followups: ['急診為什麼要檢查意識和瞳孔？', '高齡者跌倒或有吃抗凝血藥要注意什麼？', 'CT 正常，為什麼還會頭暈？']
+      },
+      {
+        match: q => /急診.*意識|檢查.*瞳孔|急診.*呼吸|為什麼.*瞳孔/i.test(q),
+        stage: '剛受傷',
+        sections: ['§3.2'],
+        paragraphs: [
+          '急性期醫療團隊會優先維持呼吸與循環穩定，並透過神經學檢查與反覆觀察，確認意識狀態、瞳孔反應及肢體動作是否出現變化；頭部 CT 則協助檢查顱內出血等結構性傷害。',
+          '之所以需要密集監測，是因為第一時間外力傷害發生後，缺氧、灌流不足或顱內壓升高等繼發因素可能讓神經傷害惡化。家屬可以協助提供受傷時間、撞擊經過、原有疾病與平常使用的藥物（特別是抗凝血／抗血小板藥），並詢問團隊目前正在觀察哪些指標。'
+        ],
+        followups: ['撞到頭之後，哪些情況要立刻求救？', '高齡者跌倒或有吃抗凝血藥要注意什麼？', '從急診到出院復健的階段怎麼走？']
+      },
+      {
+        match: q => /恢復活動|輕度.*恢復|何時.*上班|何時.*上學|運動恢復/i.test(q),
+        stage: '剛受傷',
+        sections: ['§3.3', '§4.7'],
+        paragraphs: [
+          '依美國 CDC 針對一般輕度 TBI 或腦震盪的衛教建議：傷後初期可先短暫休息（多數情況約 1 至 2 天），之後依照身體能耐受的程度，逐步恢復日常活動。若某項活動讓頭痛、頭暈等症狀明顯加重，就先降低強度或減少時間，再與醫療人員討論節奏。',
+          '這段時間建議記錄「活動能持續多久、哪項活動會加重症狀、減量後有無緩解」，也可以詢問醫師是否需要返校、復工或活動調整的書面說明。若是返回駕駛、碰撞性運動或有再次撞擊風險的活動，務必先確認醫療人員給予的安全條件；中重度傷勢或合併傷害則須完全依醫療團隊個別安排。'
+        ],
+        followups: ['睡眠變差或很容易累怎麼辦？', '創傷後頭痛要怎麼記錄帶去回診？', '復健團隊有哪些人，可以各自幫忙什麼？']
+      },
+      {
+        match: q => /記性變差|記憶.*輔助|記憶.*練習|忘記|記憶輔具/i.test(q),
+        stage: '復健中',
+        sections: ['§4.5', '§6.8'],
+        paragraphs: [
+          '面對明顯的記憶困難，INCOG 2.0 指引將「外部補償策略」列為優先考慮的做法，UHN KITE（J.5.3）也建議可運用智慧型手機提醒、筆記本、紙本行事曆或白板等外部工具，並由治療師與家屬一起練習設定、查看與回應。',
+          '實務上可先挑選一個具體生活目標（例如記得下次復健日期與出門時間），共同設定提醒後，觀察有沒有看到通知、看到後是否能採取行動、需要幾次口頭提示。若工具沒幫上忙，回診時可具體說明卡在「沒注意到提醒、看了不知道下一步、操作太複雜，還是忘了隨身攜帶」，讓團隊協助調整成更合適的工具。'
+        ],
+        followups: ['可以自己搭公車回診嗎？', '復健團隊有哪些人，可以各自幫忙什麼？', '腦傷後常見症狀有哪些？']
+      },
+      {
+        match: q => /復健團隊|物理治療|職能治療|語言治療|團隊.*分工/i.test(q),
+        stage: '復健中',
+        sections: ['§3.4'],
+        paragraphs: [
+          '從一項本人最重視的生活任務出發，比單純說「想變好」更容易讓團隊對焦評估。常見分工包括：物理治療（移位、步行與平衡）、職能治療（穿衣、備餐、居家或社區日常任務）、語言治療（溝通與吞嚥），以及心理或神經心理專業（認知、情緒與生活調適），並由復健醫療與原照護團隊共同協調目標與轉銜。',
+          '在門診或家庭會議上，可以先準備三句話：「我最想自己做的事」、「現在卡住的步驟」與「目前誰在幫忙」。實際分工會依各院所編制與個人狀況調整。'
+        ],
+        followups: ['什麼是急性後期整合照護（PAC）？', '住院、門診和居家復健怎麼選？', '腦傷後記性變差，可以怎麼練習或找輔助？']
+      },
+      {
+        match: q => /\bpac\b|急性後期整合照護|tni-pac/i.test(q),
+        stage: '復健中',
+        sections: ['§6.1'],
+        paragraphs: [
+          'PAC 是健保的「急性後期整合照護計畫」，與腦傷相關的專案名稱為「創傷性神經損傷急性後期整合照護（TNI-PAC）」，需在住院期間向原照護團隊、出院準備或個管窗口詢問評估與轉介。',
+          '健保文件列出的收案要件包含：年滿 18 歲、因創傷性神經損傷造成失能且發病在 60 天內、功能屬中度障礙（巴氏量表 40–70 分）、醫療狀況穩定、在參與計畫的醫療機構住院，且經團隊評估具積極復健潛能。給付模式包含住院、日間與居家，照護期間原則為 3–6 週，符合規定申請展延至多 12 週。',
+          '提醒：3–6 週（最長 12 週）是 PAC 計畫期間，不等於個人全部復健時間。查詢特約院所可透過健保署「急性後期整合照護團隊特約醫事機構查詢」入口，實際收案資格、名額與費用須由院方與健保署確認。'
+        ],
+        gapNote: '手冊提供官方查詢入口與原則條件，但是否符合個案收案條件、特定院所目前有無名額與實際自付費用，須由原照護團隊或承作院所確認。',
+        followups: ['返家後，有哪些照顧服務可以申請？', '桃園有哪裡可以掛復健門診的範例？', '出院前要先交接哪些事情？']
+      },
+      {
+        match: q => /返家.*照顧服務|長照|1966|出院.*申請|居家無障礙|喘息服務/i.test(q),
+        stage: '返家照護',
+        sections: ['§6.3', '§3.7'],
+        paragraphs: [
+          '若返家後有長期生活自理或照顧困難，可撥打 1966、洽詢所在地照管中心、線上申請，或在住院期間請「出院準備銜接長照小組」協助。經照管專員評估長照需要等級與給付額度後，衛福部列出的服務包括：照顧及專業服務、就醫與復健交通接送、輔具與居家無障礙環境改善，以及讓主要照顧者休息的喘息服務。',
+          '自 2026 年 1 月 1 日起，衛福部網頁已將 PAC 收案對象納入長照服務對象之一；若家中已有聘僱外籍家庭看護工，仍可向照管中心詢問可用服務與額度。申請前建議先整理居住地、主要功能困難、目前協助人力、回診交通困難點及所需輔具或喘息需求。'
+        ],
+        gapNote: '實際核定等級、可用額度與在地服務供給，須依所在地照管中心當期政策與專員評估為準。',
+        followups: ['重大傷病、身心障礙證明和外籍看護有什麼不同？', '照顧者想找人分擔，可以問哪些資源？', '家屬返家後要怎麼拿捏協助？']
+      },
+      {
+        match: q => /自己搭公車|搭車回診|獨自搭車|交通復健|開車|騎車/i.test(q),
+        stage: '返家照護',
+        sections: ['§6.9', '§6.8', '§6.3'],
+        paragraphs: [
+          '「想自己搭車回診」是很適合拿來和復健團隊討論的生活目標。依 UHN KITE（J.5.4）將多步驟任務拆解的原則，可以把搭車拆成：記住出門時間、走到站牌、確認方向、辨認下車站、抵達醫院，再逐項記錄目前需要「口頭提示」、「陪同」還是「能自行完成」。',
+          '職能治療可針對搭車這項日常任務討論功能限制；若有步行、移位、平衡或上下車困難，可由物理治療師共同評估；若容易忘記時間，則可搭配 §6.8 的手機或紙本提醒。若現階段需要固定接送，可依 §6.3 詢問長照交通接送。若要問能否駕車或騎車，則需另外向團隊確認該活動的安全評估條件。'
+        ],
+        gapNote: '手冊沒有「練習幾次就能獨自出門」的通用標準；能否獨自搭車需由復健團隊依路線複雜度、步行平衡、注意力與記憶、環境與協助資源綜合評估。',
+        followups: ['腦傷後記性變差，可以怎麼練習或找輔助？', '返家後，有哪些照顧服務可以申請？', '復健團隊有哪些人，可以各自幫忙什麼？']
+      },
+      {
+        match: q => /照顧者.*分擔|照顧者.*資源|照顧者.*壓力|快撐不住|協會|同儕/i.test(q),
+        stage: '返家照護',
+        sections: ['§5.7', '§6.7', '§6.3'],
+        paragraphs: [
+          '家屬在長期照顧中也承受作息與角色改變的壓力。MSKTC 家屬衛教建議照顧者為自己保留作息與休息、與家人討論具體分工（例如把「快撐不住」拆成「每週回診能否輪替」或「哪些活動一定要陪同」），並運用問題解決步驟逐項試行能減輕負擔的方案。',
+          '在臺灣可運用的資源包括：1) 透過長照 1966 詢問並申請「喘息服務」（§6.3）；2) 聯繫「中華民國外傷性腦損傷照顧者關懷協會」（地址：新北市汐止區和平街 40 號，電話：(02) 2697-1193），詢問家屬講座、工作坊、腦外傷家庭共學團與線上交流（§6.7）。臨床治療與個別評估仍各有專業窗口。'
+        ],
+        followups: ['返家後，有哪些照顧服務可以申請？', '家屬返家後要怎麼拿捏協助與安全環境？', '情緒低落或焦慮可以做心理治療嗎？']
+      },
+      {
+        match: q => /桃園.*發生率|桃園.*統計|臺灣.*發生率|多少人|盛行率|gbd|住院率|機車/i.test(q),
+        stage: '先認識腦傷',
+        sections: ['§2.1', '§2.2', '§2.3', '§2.4', '§2.5', '§2.6'],
+        paragraphs: [
+          '談臺灣 TBI 數字時，需同時交代年份、地區、對象、分母與統計口徑：',
+          '• GBD 2016 臺灣全齡兩性合計模型估計（2019 年發表）：當年新發 70,088 例、盛行 205,719 例；年齡標準化發生率每 10 萬人口 296 例（95% UI 267–328），年齡標準化盛行率每 10 萬人口 708 例（679–737）（§2.2）。',
+          '• GBD 2019 臺灣全齡兩性合計模型估計（Huang 等 2024 年發表）：年齡標準化發生率每 10 萬人口 193 例（95% UI 170–217）。因版本與模型不同，不可單憑 2016 與 2019 兩數推論年際升降（§2.3）。',
+          '• 其他歷史臺灣資料：2001 年城鄉研究估計臺北市每 10 萬人口 218 例、花蓮縣 417 例（§2.4）；2007–2008 年健保住院資料顯示急性頭部外傷住院 99,391 例（粗住院率每 10 萬人口 215.3 例；頭部 AIS > 2 中重度子組 48,792 例、105.9 例，限住院且定義較廣，§2.5）；1988–1994 年 114 家醫院登錄 58,563 例中，交通事故占 69.4%，其中機車騎乘者占交通事故子組 64.5%（§2.6）。'
+        ],
+        gapNote: '手冊內的臺灣研究沒有核實的「近年桃園 TBI 發生率」，也沒有適用於全體人口的當代各成因占比，需查詢當期且口徑一致的研究或官方統計。',
+        followups: ['什麼是創傷性腦傷（TBI）？', '桃園有哪裡可以掛復健門診的範例？', '中重度腦傷一年後的恢復研究怎麼說？']
+      },
+      {
+        match: q => /桃園.*復健|林口長庚|掛號費/i.test(q),
+        stage: '復健中',
+        sections: ['§6.2'],
+        paragraphs: [
+          '手冊收錄的桃園在地復健門診官方核對範例為「林口長庚紀念醫院」（院址：桃園市龜山區復興街 5 號），其復健科看診病症包含外傷性腦傷，可自行掛號或由原出院團隊協助轉介。',
+          '院方收費頁列示健保日間門診掛號費 100 元、夜間及假日門診 150 元，健保部分負擔另計。就診時可先整理最想改善的生活功能（如走路、移位、穿衣或外出）。'
+        ],
+        gapNote: '實際門診時段、可掛號醫師、復健治療安排、自費項目、部分負擔及是否有病床或 PAC 名額，須直接向院方確認。',
+        followups: ['什麼是急性後期整合照護（PAC）？', '復健團隊有哪些人，可以各自幫忙什麼？', '返家後，有哪些照顧服務可以申請？']
+      },
+      {
+        match: q => /重大傷病|身心障礙|巴氏量表|外籍.*看護|看護工/i.test(q),
+        stage: '返家照護',
+        sections: ['§6.4', '§6.5', '§6.6', '附錄 A'],
+        paragraphs: [
+          '這幾項屬於不同制度，目的與申請窗口各不相同：',
+          '• 健保重大傷病（§6.4）：屬健保審查，核定有效期間內與該重大傷病相關就醫可依規定免繳健保部分負擔。若依第十二類「重大創傷」申請，創傷嚴重度分數（ISS）須達 16 分以上，首次申請需附 ISS 計算說明，頭部外傷另需附頭部 CT 報告，可由主治團隊或社工協助確認。',
+          '• 身心障礙證明（§6.5）：屬社政功能鑑定，看實際身體功能、日常活動與社會參與限制（以臺中市為例，向區公所社會課申請鑑定表再到指定醫院鑑定；其他縣市洽戶籍地區公所或社會局）。',
+          '• 聘僱外籍家庭看護工（§6.6）：勞動部問答列出多種途徑，包含巴氏量表評估、符合特定項目與程度的身心障礙證明，或連續使用指定長照服務（居家照顧、日間照顧或家庭托顧）達 6 個月之紀錄。注意巴氏量表也用於 TNI-PAC（40–70 分），同一量表在不同制度門檻不同。'
+        ],
+        gapNote: '個案是否符合資格、適用類別與當期申請規定，須由主治團隊、醫療社工與各主管機關（健保署、社會局、勞動部）最終核定。',
+        followups: ['返家後，有哪些照顧服務可以申請？', '什麼是急性後期整合照護（PAC）？', '照顧者想找人分擔，可以問哪些資源？']
+      },
+      {
+        match: q => /頭痛|吃什麼藥|止痛藥|停藥|偏頭痛/i.test(q),
+        stage: '剛受傷',
+        sections: ['§4.4', '§4.1'],
+        paragraphs: [
+          '成人輕度 TBI 或腦震盪後可能出現創傷後頭痛，表現可能類似偏頭痛或緊縮型頭痛，臨床評估也會區分頸部來源、枕神經痛或藥物過度使用等可能；單靠怕光或痛的位置不足以自行確認診斷。',
+          '準備回診時，指引（Living Concussion Guidelines §6.6）建議建立「頭痛與用藥日誌」，記下發作日期、頻率、持續時間、疼痛程度、加重因素、每次用藥與頻率，以及對工作、上課或睡眠的影響，帶給醫師共同釐清。若頭部受傷後出現「持續加重且不退的頭痛」，請依 §4.1 立即撥打 119。'
+        ],
+        gapNote: '手冊能協助您整理要帶給醫師的紀錄，但「該吃什麼藥、劑量或要不要停藥」必須由醫療人員依個人狀況確認。',
+        followups: ['撞到頭之後，哪些情況要立刻求救？', 'CT 正常，為什麼還會頭暈？', '睡眠變差或很容易累怎麼辦？']
+      },
+      {
+        match: q => /情緒|憂鬱|焦慮|易怒|心理治療|cbt|認知行為/i.test(q),
+        stage: '復健中',
+        sections: ['§4.6', '§5.4', '§5.5'],
+        paragraphs: [
+          '腦傷後出現易怒、焦慮、悲傷、情緒起伏變大或失去活力並不少見。UHN KITE 成人指引（R.4.1、R.5.4）建議定期以合適工具篩檢情緒困擾並配合專業完整評估；若出現憂鬱症狀，可與熟悉 TBI 的專業人員討論「為 TBI 調整的認知行為治療（CBT）」，形式包含個別、團體、調整後視訊或電話。',
+          '研究證據與限制（§5.5）：Ponsford 等（2016，n=75，輕至重度 TBI）顯示調整版 CBT 相較等候名單在 30 週內部分焦慮／憂鬱測量改善較大；Fann 等（2015，n=100，合併重鬱症）合併電話與面對面 CBT 較常規照護在 16 週兩項主要指標（HAMD-17、SCL-20）未達統計顯著，後續比較見電話 CBT 組自陳 SCL-20 改善較大；Carrier 等（2026，納入 33 項研究、22 項統合分析，成人中重度 TBI）顯示 CBT 結果相對一致，但焦慮、憂鬱與心理困擾的 GRADE 證據確定性仍低。因此值得與治療師討論，但無法保證個人改善幅度。'
+        ],
+        followups: ['如何從重視的生活角色開始復健？', '照顧者想找人分擔，可以問哪些資源？', '睡眠變差或很容易累怎麼辦？']
+      },
+      {
+        match: q => /高齡|老人|長輩|抗凝血|抗血小板|兒童|小孩|小朋友/i.test(q),
+        stage: '先認識腦傷',
+        sections: ['§1.3'],
+        paragraphs: [
+          '高齡者與兒童在腦傷後有特別需要留意的面向（來源 01、07、09）：',
+          '• 高齡者：跌倒後的記憶、清醒度或行為變化有時容易與原有疾病重疊。家屬應協助描述「傷前的認知與活動基準」、「這次受傷後的不同」與撞擊時間；若平常有服用抗凝血或抗血小板藥物，務必告知醫療人員藥名與用藥情形，因為這類藥物可能增加 TBI 後顱內出血風險。',
+          '• 兒童：大腦仍在發展中，腦傷可能影響學習、遊戲、課業耐力與日常參與。復原節奏、返校與運動安排應依兒童專屬評估與醫療建議（第 4 章急性警訊整理以成人為主）。'
+        ],
+        followups: ['撞到頭之後，哪些情況要立刻求救？', '急診為什麼要檢查意識和瞳孔？', '什麼是創傷性腦傷（TBI）？']
+      },
+      {
+        match: q => /預後|一年|會不會好|中重度.*恢復|gose|track-tbi/i.test(q),
+        stage: '復健中',
+        sections: ['§3.6', '§5.6'],
+        paragraphs: [
+          '美國 TRACK-TBI 多中心前瞻性研究（McCrea 等，2021）追蹤中重度 TBI 傷後 12 個月的功能結局，以延伸版格拉斯哥結局量表（GOSE）4–8 分作為較佳結局門檻：12 個月有資料者中，重度組 271 人有 142 人（52.4%）達門檻，中度組 72 人有 54 人（75%）達門檻。',
+          '要注意 GOSE 4–8 涵蓋「在家可獨立一段時間但外出仍需協助」到「恢復良好」的不同程度，並非等同完全恢復。群體研究有助理解可能歷程，但個人何時能獨居、工作或外出，仍須由團隊依當前功能與實際任務評估。'
+        ],
+        gapNote: '個人預後、復工時間與成功率無法直接套用群體研究百分比或單一公開故事，須由復健團隊依個別功能評估。',
+        followups: ['復健團隊有哪些人，可以各自幫忙什麼？', '如何從重視的生活角色開始復健？', '什麼是急性後期整合照護（PAC）？']
+      }
+    ];
+
+    // Emergency keyword detector (strict §4.1 red flags)
+    const EMERGENCY_REGEX = /(反覆嘔吐|一直吐|嘔吐不止|叫不醒|難以喚醒|喪失意識|昏迷|抽搐|痙攣|口齒不清|瞳孔不等大|手腳無力|麻木|頭痛.*加重|持續加重.*頭痛|劇烈頭痛|突然混亂|認不出家人|異常行為|立刻求救|打\s*119|急性警訊)/i;
+
+    // =========================================================
+    // 4. 8-Bit Web Audio SFX Engine (Safe & User-Gesture Gated)
+    // =========================================================
+    let sfxEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudio() {
+      if (!sfxEnabled) return null;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playTone(freq, duration, type = 'square', gainVal = 0.04, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      } catch (e) {}
+    }
+
+    function playSfx(kind) {
+      if (!sfxEnabled) return;
+      if (kind === 'click') {
+        playTone(660, 0.055, 'square', 0.035, 0);
+      } else if (kind === 'send') {
+        playTone(523, 0.06, 'square', 0.035, 0);
+        playTone(784, 0.08, 'square', 0.035, 0.06);
+      } else if (kind === 'reply') {
+        playTone(587, 0.06, 'triangle', 0.05, 0);
+        playTone(880, 0.09, 'triangle', 0.05, 0.065);
+      } else if (kind === 'alert') {
+        playTone(440, 0.09, 'sawtooth', 0.04, 0);
+        playTone(330, 0.11, 'sawtooth', 0.04, 0.1);
+      } else if (kind === 'modal') {
+        playTone(494, 0.05, 'square', 0.03, 0);
+        playTone(659, 0.06, 'square', 0.03, 0.05);
+      }
+    }
+
+    // =========================================================
+    // 5. Handbook Retrieval & Answer Synthesis Engine
+    // =========================================================
+    function detectStage(query, sections) {
+      if (/剛受傷|撞到頭|急診|119|嘔吐|瞳孔|腦震盪|急性|頭痛/.test(query)) return '剛受傷';
+      if (/復健|pac|物理|職能|語言|記憶|輔具|長庚|預後|情緒|憂鬱|cbt/i.test(query)) return '復健中';
+      if (/返家|出院|長照|1966|照顧者|喘息|搭車|公車|重大傷病|身心障礙|巴氏|看護|協會/.test(query)) return '返家照護';
+      if (sections && sections.length > 0) {
+        const first = sections[0];
+        if (first.startsWith('§1') || first.startsWith('§2')) return '先認識腦傷';
+        if (first.startsWith('§4.1') || first.startsWith('§3.2') || first.startsWith('§3.3')) return '剛受傷';
+        if (first.startsWith('§6.3') || first.startsWith('§6.4') || first.startsWith('§6.5') || first.startsWith('§6.6') || first.startsWith('§6.7') || first.startsWith('§5.2') || first.startsWith('§5.3') || first.startsWith('§5.7')) return '返家照護';
+        return '復健中';
+      }
+      return '先認識腦傷';
+    }
+
+    function extractTokens(text) {
+      const cleaned = text.toLowerCase().replace(/[^\u4e00-\u9fa5a-z0-9]/g, '');
+      const tokens = new Set();
+      // English/number words
+      const enWords = text.toLowerCase().match(/[a-z0-9]{2,}/g) || [];
+      enWords.forEach(w => tokens.add(w));
+      // Chinese bigrams & trigrams
+      const zhChars = cleaned.replace(/[a-z0-9]/g, '');
+      for (let i = 0; i < zhChars.length - 1; i++) {
+        tokens.add(zhChars.slice(i, i + 2));
+        if (i < zhChars.length - 2) tokens.add(zhChars.slice(i, i + 3));
+      }
+      return Array.from(tokens);
+    }
+
+    function searchHandbook(query) {
+      const tokens = extractTokens(query);
+      const qLower = query.toLowerCase();
+      const scored = HANDBOOK.sections.map(sec => {
+        let score = 0;
+        const titleLower = (sec.id + ' ' + sec.title + ' ' + sec.chapter).toLowerCase();
+        const bodyLower = sec.paragraphs.join('\n').toLowerCase();
+
+        // Direct section ID mention e.g. §4.1 or 4.1
+        if (qLower.includes(sec.id.toLowerCase()) || qLower.includes(sec.id.replace('§', '').toLowerCase())) {
+          score += 60;
+        }
+        for (const t of tokens) {
+          if (titleLower.includes(t)) score += t.length >= 3 ? 10 : 6;
+          if (bodyLower.includes(t)) score += t.length >= 3 ? 3 : 1.5;
+        }
+        return { sec, score };
+      });
+      scored.sort((a, b) => b.score - a.score);
+      return scored.filter(x => x.score >= 4).slice(0, 2);
+    }
+
+    function answerQuestion(query) {
+      const isEmergency = EMERGENCY_REGEX.test(query);
+
+      // 1. Try curated rules first
+      for (const rule of CURATED_RULES) {
+        if (rule.match(query)) {
+          const secObjs = rule.sections.map(id => SECTION_MAP[id]).filter(Boolean);
+          return {
+            stage: rule.stage,
+            emergency: Boolean(rule.emergency || isEmergency),
+            paragraphs: rule.paragraphs,
+            gapNote: rule.gapNote || '',
+            sections: secObjs,
+            followups: rule.followups || []
+          };
+        }
+      }
+
+      // 2. Fallback to weighted full-handbook search
+      const hits = searchHandbook(query);
+      if (hits.length > 0) {
+        const secObjs = hits.map(h => h.sec);
+        if (isEmergency && !secObjs.some(s => s.id === '§4.1')) {
+          secObjs.unshift(SECTION_MAP['§4.1']);
+        }
+        const primary = secObjs[0];
+        const paragraphs = [];
+        paragraphs.push(`依手冊「${primary.id} ${primary.title}」的整理：`);
+        primary.paragraphs.slice(0, 2).forEach(p => {
+          // Strip inline bracket citations from display prose since they appear cleanly in the evidence drawer
+          paragraphs.push(p.replace(/〔[^〕]+〕/g, '').trim());
+        });
+        if (secObjs.length > 1) {
+          const secondary = secObjs[1];
+          const secPreview = secondary.paragraphs[0].replace(/〔[^〕]+〕/g, '').trim();
+          paragraphs.push(`相關補充（${secondary.id} ${secondary.title}）：${secPreview}`);
+        }
+
+        // Build adjacent follow-up suggestions
+        const idx = HANDBOOK.sections.findIndex(s => s.id === primary.id);
+        const followups = [];
+        if (idx > 0) followups.push(`想了解更多：${HANDBOOK.sections[idx - 1].title}`);
+        if (idx >= 0 && idx < HANDBOOK.sections.length - 1) {
+          followups.push(`接著了解：${HANDBOOK.sections[idx + 1].title}`);
+        }
+        followups.push('撞到頭之後，哪些情況要立刻求救？');
+
+        return {
+          stage: detectStage(query, secObjs.map(s => s.id)),
+          emergency: isEmergency,
+          paragraphs,
+          gapNote: '以上為手冊一般衛教原則；個人診斷、用藥、活動安全、預後與收案資格仍須由醫療團隊或主管機關依個別狀況評估。',
+          sections: secObjs,
+          followups: followups.slice(0, 3)
+        };
+      }
+
+      // 3. No strong match -> honest gap statement
+      return {
+        stage: isEmergency ? '剛受傷' : '先認識腦傷',
+        emergency: isEmergency,
+        paragraphs: [
+          '這份《創傷性腦傷衛教手冊 v1.0》目前沒有直接對應這項提問的段落。手冊收錄的範圍包括：腦傷定義與高齡／兒童留意事項、臺灣流行病學統計、急診與復健病程、身體／認知／情緒／睡眠症狀、心理調適與家屬支持，以及臺灣 PAC、長照 1966、重大傷病、身心障礙、記憶輔具與交通復健資源。',
+          '您可以換個關鍵字再問一次（例如「CT 正常」、「PAC 條件」、「長照 1966」、「記憶輔具」），或點右上角「手冊來源 → 章節瀏覽」直接查找全部 40 個小節。'
+        ],
+        gapNote: '手冊缺少對應資料或涉及個人診斷、用藥、活動安全與收案資格時，建議直接向原照護團隊、復健科醫師、醫療社工或主管機關確認。',
+        sections: [SECTION_MAP['附錄 A']],
+        followups: [
+          '什麼是創傷性腦傷（TBI）？',
+          '撞到頭之後，哪些情況要立刻求救？',
+          '返家後，有哪些照顧服務可以申請？'
+        ]
+      };
+    }
+
+    // =========================================================
+    // 6. UI State & Rendering
+    // =========================================================
+    const state = {
+      activeStage: 'intro',
+      messages: [],
+      modalTab: 'overview',
+      modalQuery: ''
+    };
+
+    const elWelcome = document.getElementById('welcome');
+    const elConv = document.getElementById('conversation');
+    const elMessages = document.getElementById('messages-list');
+    const elStageBadge = document.getElementById('current-stage-badge');
+    const elForm = document.getElementById('ask-form');
+    const elInput = document.getElementById('question');
+    const elSendBtn = document.getElementById('send-btn');
+    const elGuideTitle = document.getElementById('guide-title');
+    const elGuideSub = document.getElementById('guide-sub');
+    const elStages = document.getElementById('stages');
+    const elSuggestions = document.getElementById('suggestions');
+    const elSourceModal = document.getElementById('source-modal');
+    const elSourceModalBody = document.getElementById('source-modal-body');
+    const elEmergencyModal = document.getElementById('emergency-modal');
+    const elSfxToggle = document.getElementById('sfx-toggle');
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStages() {
+      elStages.innerHTML = STAGES.map(st => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${st.id === state.activeStage}"
+          class="stage-tab ${st.id === state.activeStage ? 'is-active' : ''}"
+          data-stage="${st.id}"
+        >
+          <span>${st.icon}</span>
+          <span>${st.label}</span>
+        </button>
+      `).join('');
+
+      const active = STAGES.find(s => s.id === state.activeStage) || STAGES[0];
+      elSuggestions.innerHTML = active.questions.map(q => `
+        <button type="button" class="suggestion-btn" data-question="${escapeHtml(q)}">
+          <span>${escapeHtml(q)}</span>
+          <span class="suggestion-arrow">ASK ▶</span>
+        </button>
+      `).join('');
+    }
+
+    function renderConversation() {
+      const hasMsgs = state.messages.length > 0;
+      elWelcome.style.display = hasMsgs ? 'none' : 'flex';
+      elConv.classList.toggle('is-active', hasMsgs);
+
+      if (hasMsgs) {
+        elGuideTitle.textContent = '接下來可以問';
+        elGuideSub.textContent = '選一題，或繼續用自己的話問。';
+      } else {
+        elGuideTitle.textContent = '不知道怎麼問？';
+        elGuideSub.textContent = '選一個你關心的方向。';
+      }
+
+      const lastBot = [...state.messages].reverse().find(m => m.role === 'bot');
+      if (lastBot) {
+        elStageBadge.textContent = `情境：${lastBot.stage}`;
+      }
+
+      elMessages.innerHTML = state.messages.map((msg, idx) => {
+        if (msg.role === 'user') {
+          return `
+            <div class="msg-row is-user">
+              <div class="msg-bubble">${escapeHtml(msg.text)}</div>
+            </div>
+          `;
+        }
+
+        // Collect unique source IDs from matched sections
+        const srcIds = [];
+        msg.sections.forEach(sec => {
+          (sec.sourceIds || []).forEach(sid => {
+            if (!srcIds.includes(sid)) srcIds.push(sid);
+          });
+        });
+        const secLabel = msg.sections.map(s => s.id).join('、');
+
+        const emergencyHtml = msg.emergency ? `
+          <div class="alert-box">
+            <div class="alert-box-title">⚠️ 急性警訊提醒（§4.1）｜在臺灣請立即撥打 119</div>
+            <p>成人頭部受傷後若出現反覆嘔吐、難以喚醒或喪失意識、頭痛持續加重不退、新出現手腳無力／麻木／協調問題、抽搐、口齒不清、瞳孔不等大、突然混亂或明顯異常行為，只要符合任一項請立即尋求緊急救護，勿等待一般門診。</p>
+          </div>
+        ` : '';
+
+        const bodyHtml = msg.paragraphs.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+        const gapHtml = msg.gapNote ? `<div class="gap-note"><strong>需要進一步確認：</strong>${escapeHtml(msg.gapNote)}</div>` : '';
+
+        const evSecsHtml = msg.sections.map(sec => `
+          <div class="ev-sec-item">
+            <div class="ev-sec-head">${escapeHtml(sec.id)} ${escapeHtml(sec.title)}（手冊第 ${sec.startLine}–${sec.endLine} 行）</div>
+            <p class="ev-sec-quote">${escapeHtml(sec.paragraphs[0] || '')}</p>
+          </div>
+        `).join('');
+
+        const evSrcsHtml = srcIds.map(sid => {
+          const src = SOURCE_MAP[sid];
+          if (!src) return '';
+          const linkHtml = (src.urls || []).slice(0, 1).map(u =>
+            `<a class="ev-src-link" href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer">查證連結 ↗</a>`
+          ).join('');
+          return `
+            <li class="ev-src-item">
+              <strong>來源 ${escapeHtml(src.id)}</strong>｜${escapeHtml(src.authorYear)}｜${escapeHtml(src.title)}（${escapeHtml(src.location)}）${linkHtml}
+            </li>
+          `;
+        }).join('');
+
+        const followupsHtml = (msg.followups || []).length ? `
+          <div class="followup-row">
+            ${msg.followups.map(fq => `
+              <button type="button" class="followup-chip" data-question="${escapeHtml(fq)}">+ ${escapeHtml(fq)}</button>
+            `).join('')}
+          </div>
+        ` : '';
+
+        return `
+          <div class="msg-row is-bot">
+            <img src="data:image/jpeg;base64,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" alt="慢慢問小幫手" class="msg-avatar" />
+            <div class="msg-bubble">
+              <div class="bot-meta">
+                <span class="bot-name">★ 慢慢問小幫手</span>
+                <span class="bot-stage-tag">${escapeHtml(msg.stage)}</span>
+              </div>
+              ${emergencyHtml}
+              <div class="bot-body">${bodyHtml}</div>
+              ${gapHtml}
+              <div class="evidence-wrap">
+                <button type="button" class="evidence-toggle" data-ev-toggle="${idx}" aria-expanded="${msg.evOpen ? 'true' : 'false'}">
+                  📖 ${msg.evOpen ? '收合' : '查看'}手冊依據與來源（${escapeHtml(secLabel)}｜${srcIds.length} 筆出處）
+                </button>
+                <div class="evidence-panel ${msg.evOpen ? 'is-open' : ''}">
+                  ${evSecsHtml}
+                  ${evSrcsHtml ? `<div style="font-family:var(--font-pixel);font-size:12.5px;margin-bottom:4px;">引用來源索引（附錄 B）：</div><ul class="ev-src-list">${evSrcsHtml}</ul>` : ''}
+                </div>
+              </div>
+              ${followupsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitQuestion(rawText) {
+      const text = rawText.trim();
+      if (!text) return;
+      playSfx('send');
+      state.messages.push({ role: 'user', text });
+
+      const reply = answerQuestion(text);
+      state.messages.push({
+        role: 'bot',
+        stage: reply.stage,
+        emergency: reply.emergency,
+        paragraphs: reply.paragraphs,
+        gapNote: reply.gapNote,
+        sections: reply.sections,
+        followups: reply.followups,
+        evOpen: false
+      });
+
+      elInput.value = '';
+      updateSendState();
+      renderConversation();
+
+      setTimeout(() => {
+        playSfx(reply.emergency ? 'alert' : 'reply');
+        const rows = elMessages.querySelectorAll('.msg-row');
+        if (rows.length) {
+          rows[rows.length - 1].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }, 90);
+    }
+
+    function resetConversation() {
+      playSfx('click');
+      state.messages = [];
+      state.activeStage = 'intro';
+      elInput.value = '';
+      updateSendState();
+      renderStages();
+      renderConversation();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateSendState() {
+      elSendBtn.disabled = elInput.value.trim().length === 0;
+    }
+
+    // =========================================================
+    // 7. Source / Handbook Modal Rendering
+    // =========================================================
+    function renderSourceModal() {
+      document.querySelectorAll('[data-modal-tab]').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.modalTab === state.modalTab);
+      });
+
+      if (state.modalTab === 'overview') {
+        elSourceModalBody.innerHTML = `
+          <div class="chapter-card" style="background: var(--bg-soft-gold);">
+            <h3 class="chapter-card-title" style="margin-bottom:4px;">創傷性腦傷衛教手冊</h3>
+            <div class="chapter-card-meta"><strong>版本 v1.0 · 6 章衛教正文（40 個小節）· 37 筆來源索引</strong></div>
+            <p class="chapter-card-body">對象：創傷性腦傷（TBI）患者、家屬及照顧者的衛教；臺灣就醫與社福資訊尤其適用於在臺灣使用者。</p>
+          </div>
+          <div class="chapter-card">
+            <h3 class="chapter-card-title" style="margin-bottom:6px;">手冊涵蓋範圍與回答原則</h3>
+            <ul style="margin:0; padding-left: 18px; font-size: 13.5px;">
+              <li>涵蓋疾病定義、臺灣流行病學與統計口徑、急性照護與復健預後、身體／認知／情緒症狀、心理調適與家庭支持，以及臺灣 PAC、長照 1966、重大傷病、身心障礙、記憶輔具與交通復健。</li>
+              <li>每則回答皆可展開查看對應的手冊小節、原文行號與附錄 B 的原始來源查證網址。</li>
+              <li>出現成人急性警訊時，優先依 §4.1 提醒立即撥打 119 尋求緊急救護。</li>
+              <li>手冊缺少資料（如近年桃園發生率、個人用藥與獨自搭車時點）時，會直接指出需向專業或主管機關確認的項目。</li>
+            </ul>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="px-btn px-btn-primary" data-jump-tab="chapters">瀏覽全部 40 個小節 ▶</button>
+            <button type="button" class="px-btn" data-jump-tab="sources">查看 37 筆來源索引 ▶</button>
+          </div>
+        `;
+      } else if (state.modalTab === 'chapters') {
+        const q = state.modalQuery.trim().toLowerCase();
+        const filtered = HANDBOOK.sections.filter(s => {
+          if (!q) return true;
+          return (s.id + ' ' + s.chapter + ' ' + s.title + ' ' + s.paragraphs.join(' ')).toLowerCase().includes(q);
+        });
+        elSourceModalBody.innerHTML = `
+          <input type="text" id="modal-search-input" class="modal-search" placeholder="搜尋章節標題或關鍵字（例如：PAC、頭痛、巴氏量表、GBD）..." value="${escapeHtml(state.modalQuery)}" />
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-bottom:10px;">顯示 ${filtered.length} / ${HANDBOOK.sections.length} 個小節</div>
+          ${filtered.map(sec => `
+            <div class="chapter-card">
+              <div class="chapter-card-head">
+                <div>
+                  <h3 class="chapter-card-title">${escapeHtml(sec.id)} ${escapeHtml(sec.title)}</h3>
+                  <div class="chapter-card-meta">${escapeHtml(sec.chapter)} · 第 ${sec.startLine}–${sec.endLine} 行 · 引用來源：${(sec.sourceIds || []).map(id => '來源 ' + id).join('、') || '綜整'}</div>
+                </div>
+                <button type="button" class="px-btn" style="padding:4px 9px; font-size:12px; flex-shrink:0;" data-ask-section="${escapeHtml(sec.id)} ${escapeHtml(sec.title)}">問這節</button>
+              </div>
+              <p class="chapter-card-body">${escapeHtml(sec.paragraphs[0] || '')}</p>
+            </div>
+          `).join('') || '<p>找不到符合關鍵字的章節。</p>'}
+        `;
+      } else {
+        const q = state.modalQuery.trim().toLowerCase();
+        const filtered = HANDBOOK.sources.filter(src => {
+          if (!q) return true;
+          return (src.id + ' ' + src.authorYear + ' ' + src.title + ' ' + src.type + ' ' + src.location).toLowerCase().includes(q);
+        });
+        elSourceModalBody.innerHTML = `
+          <input type="text" id="modal-search-input" class="modal-search" placeholder="搜尋來源編號、作者或機構（例如：CDC、健保署、長庚、TRACK-TBI）..." value="${escapeHtml(state.modalQuery)}" />
+          <div style="font-size:12.5px; color:var(--ink-muted); margin-bottom:10px;">顯示 ${filtered.length} / ${HANDBOOK.sources.length} 筆來源索引</div>
+          ${filtered.map(src => `
+            <div class="source-card">
+              <div style="font-family:var(--font-pixel); font-size:14px; color:var(--primary-dark); margin-bottom:4px;">
+                【來源 ${escapeHtml(src.id)}】${escapeHtml(src.authorYear)}｜${escapeHtml(src.title)}
+              </div>
+              <div style="font-size:12.5px; color:var(--ink-muted); margin-bottom:4px;">
+                類型：${escapeHtml(src.type)} ｜ 採用位置：${escapeHtml(src.location)}
+              </div>
+              <div style="font-size:12.5px; display:flex; flex-wrap:wrap; gap:8px;">
+                ${(src.urls || []).map(u => `<a class="ev-src-link" style="margin-left:0;" href="${escapeHtml(u.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(u.label)} ↗</a>`).join('')}
+              </div>
+            </div>
+          `).join('') || '<p>找不到符合關鍵字的來源。</p>'}
+        `;
+      }
+
+      const searchInput = document.getElementById('modal-search-input');
+      if (searchInput) {
+        searchInput.focus();
+        searchInput.setSelectionRange(searchInput.value.length, searchInput.value.length);
+      }
+    }
+
+    function openModal(el) {
+      playSfx('modal');
+      el.classList.add('is-open');
+    }
+    function closeModal(el) {
+      playSfx('click');
+      el.classList.remove('is-open');
+    }
+
+    // =========================================================
+    // 8. Event Listeners
+    // =========================================================
+    document.getElementById('home-btn').addEventListener('click', resetConversation);
+    document.getElementById('new-chat-btn').addEventListener('click', resetConversation);
+
+    elSfxToggle.addEventListener('click', () => {
+      sfxEnabled = !sfxEnabled;
+      elSfxToggle.textContent = sfxEnabled ? 'SFX:ON' : 'SFX:OFF';
+      elSfxToggle.classList.toggle('is-on', sfxEnabled);
+      elSfxToggle.setAttribute('aria-pressed', String(sfxEnabled));
+      if (sfxEnabled) playSfx('click');
+    });
+
+    document.getElementById('about-btn').addEventListener('click', () => {
+      state.modalTab = 'overview';
+      state.modalQuery = '';
+      renderSourceModal();
+      openModal(elSourceModal);
+    });
+
+    document.getElementById('emergency-btn').addEventListener('click', () => {
+      openModal(elEmergencyModal);
+    });
+
+    document.getElementById('ask-emergency-btn').addEventListener('click', () => {
+      closeModal(elEmergencyModal);
+      submitQuestion('撞到頭之後，哪些情況要立刻求救？');
+    });
+
+    document.querySelectorAll('[data-close-modal]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.dataset.closeModal);
+        if (target) closeModal(target);
+      });
+    });
+
+    [elSourceModal, elEmergencyModal].forEach(backdrop => {
+      backdrop.addEventListener('click', e => {
+        if (e.target === backdrop) closeModal(backdrop);
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        if (elSourceModal.classList.contains('is-open')) closeModal(elSourceModal);
+        if (elEmergencyModal.classList.contains('is-open')) closeModal(elEmergencyModal);
+      }
+    });
+
+    document.querySelectorAll('[data-modal-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playSfx('click');
+        state.modalTab = btn.dataset.modalTab;
+        state.modalQuery = '';
+        renderSourceModal();
+      });
+    });
+
+    elSourceModalBody.addEventListener('input', e => {
+      if (e.target && e.target.id === 'modal-search-input') {
+        state.modalQuery = e.target.value;
+        renderSourceModal();
+      }
+    });
+
+    elSourceModalBody.addEventListener('click', e => {
+      const jumpBtn = e.target.closest('[data-jump-tab]');
+      if (jumpBtn) {
+        playSfx('click');
+        state.modalTab = jumpBtn.dataset.jumpTab;
+        state.modalQuery = '';
+        renderSourceModal();
+        return;
+      }
+      const askSecBtn = e.target.closest('[data-ask-section]');
+      if (askSecBtn) {
+        const secQuery = askSecBtn.dataset.askSection;
+        closeModal(elSourceModal);
+        submitQuestion(`請說明 ${secQuery}`);
+      }
+    });
+
+    elStages.addEventListener('click', e => {
+      const btn = e.target.closest('[data-stage]');
+      if (!btn) return;
+      playSfx('click');
+      state.activeStage = btn.dataset.stage;
+      renderStages();
+    });
+
+    elSuggestions.addEventListener('click', e => {
+      const btn = e.target.closest('[data-question]');
+      if (!btn) return;
+      submitQuestion(btn.dataset.question);
+    });
+
+    elMessages.addEventListener('click', e => {
+      const evBtn = e.target.closest('[data-ev-toggle]');
+      if (evBtn) {
+        playSfx('click');
+        const idx = Number(evBtn.dataset.evToggle);
+        if (state.messages[idx]) {
+          state.messages[idx].evOpen = !state.messages[idx].evOpen;
+          renderConversation();
+        }
+        return;
+      }
+      const fqBtn = e.target.closest('[data-question]');
+      if (fqBtn) {
+        submitQuestion(fqBtn.dataset.question);
+      }
+    });
+
+    elInput.addEventListener('input', updateSendState);
+    elInput.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (elInput.value.trim()) submitQuestion(elInput.value);
+      }
+    });
+
+    elForm.addEventListener('submit', e => {
+      e.preventDefault();
+      submitQuestion(elInput.value);
+    });
+
+    // Initial render
+    renderStages();
+    renderConversation();
+    updateSendState();
+  </script>
+</body>
+</html>
